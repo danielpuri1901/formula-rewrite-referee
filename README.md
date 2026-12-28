@@ -32,6 +32,7 @@ With 30 formulas, a difference of a few formulas means little.
 - 30 formulas from [FPBench](https://github.com/FPBench/FPBench) (MIT), chosen by the rule in `select.jl`.
 - The referee is `src/referee.jl`. It reads a rewrite as text, allows only listed operations, and runs the same code on `Float64` and on `BigFloat`.
 - The reference starts at 2,400 bits and doubles until two results agree to 2^-100.
+- An exact zero counts only at 19,200 bits or more, because two low precisions can both give a false zero.
 - One try, feedback loop (up to two more turns), blind retry (up to two more tries), and Herbie.
 - At most 60 model calls. One prompt holds three formulas.
 
