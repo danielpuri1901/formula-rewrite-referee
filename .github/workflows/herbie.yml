@@ -16,14 +16,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: Bogdanp/setup-racket@v1.16
         with:
-          version: '9.4'
+          version: '8.18'  # Herbie 2.3 tests on 8.7 and 8.18; on 9.4 it crashed on 6 formulas
       - id: cache
         uses: actions/cache@v4
         with:
           path: |
             ~/herbie-src
             ~/.local/share/racket
-          key: herbie-v2.3-${{ runner.os }}-1
+          key: herbie-v2.3-racket8.18-${{ runner.os }}
       - name: Install Herbie v2.3
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
