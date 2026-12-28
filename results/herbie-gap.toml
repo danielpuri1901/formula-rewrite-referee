@@ -1,0 +1,69 @@
+[F03]
+at = "a = -8.706677818234159e-227, b2 = 1.9999999999999983e-59, c = -3.689404772685262e-14"
+largest_gap_ulp = 1.1477038202260586e19
+points_without_value = 0
+
+[F04]
+at = "a = -4.3542514272063e278, b = 1.8250615142271617e-124, c = 1.876521727574085e202"
+largest_gap_ulp = 5.183116524189963e18
+points_without_value = 0
+
+[F05]
+at = "a = 1.7976931348623157e308, b = 8.99335774219162e-82, c = -6.292976876689758e157, d = 1.4780495645482247e216"
+largest_gap_ulp = 1.7064462772912402e19
+points_without_value = 0
+
+[F07]
+at = "a = 1.743358189431513e-236, b = -5.57603471941063e-25, c = -1.0292596925621258e81"
+largest_gap_ulp = 1.3948232533945565e19
+points_without_value = 1
+
+[F08]
+at = "x = -0.0009999999999999998"
+largest_gap_ulp = 24.0
+points_without_value = 0
+
+[F09]
+at = "x = -0.00020791566600401347"
+largest_gap_ulp = 1.4737671e7
+points_without_value = 0
+
+[F10]
+at = "cp = 6.538151693200297e-124, cn = 10294.802709664, t = -1.273705095077886e-99, s = -4.623459796819206e14"
+largest_gap_ulp = 1.4311067476467843e19
+points_without_value = 0
+
+[F11]
+at = "a = 2.0399829512776665e-10, b = 2.0884172780292786e241, eps = -1.7976931348623155e308"
+largest_gap_ulp = 4.466934308590421e18
+points_without_value = 0
+
+[F13]
+at = "x = -0.002"
+largest_gap_ulp = 401.0
+points_without_value = 0
+
+[F15]
+at = "a = -2.254309756618618e125, b = -2.3316794898532793e64"
+largest_gap_ulp = 1.843773687445481e19
+points_without_value = 0
+
+[F16]
+at = "eps = -0.9999999999999999"
+largest_gap_ulp = 1.7277395841960846e16
+points_without_value = 0
+
+[F17]
+at = "N = 0.10000000000000006"
+largest_gap_ulp = 9.21742056615315e18
+points_without_value = 0
+
+[F20]
+at = "a = 6.926327731507893e-282, b2 = 1.0e-152, c = 4.680788242265463e-213"
+largest_gap_ulp = 1.1665643008535362e19
+points_without_value = 1
+
+[F28]
+at = "a = -2.254309756618618e125, b = -2.3316794898532793e64"
+largest_gap_ulp = 1.843773687445481e19
+points_without_value = 0

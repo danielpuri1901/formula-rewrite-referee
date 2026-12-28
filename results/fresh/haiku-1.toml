@@ -1,0 +1,595 @@
+[F01]
+common_inputs = 1008
+error_original = 26.256
+
+    [F01.try1]
+    error_after = 0.02
+    error_before = 26.256
+    improved = true
+    inputs_checked = 1018
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F02]
+common_inputs = 1016
+error_original = 31.657
+
+    [F02.try1]
+    error_after = 0.0
+    error_before = 31.657
+    improved = true
+    inputs_checked = 1016
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F03]
+common_inputs = 1063
+error_original = 25.451
+
+    [F03.try1]
+    error_after = 15.201
+    error_before = 25.451
+    improved = true
+    inputs_checked = 1628
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F04]
+common_inputs = 1047
+error_original = 25.631
+
+    [F04.try1]
+    error_after = 15.135
+    error_before = 25.631
+    improved = true
+    inputs_checked = 1416
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F05]
+common_inputs = 1098
+error_original = 51.623
+
+    [F05.try1]
+    error_after = 14.638
+    error_before = 51.623
+    improved = true
+    inputs_checked = 1715
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F06]
+common_inputs = 1014
+error_original = 32.554
+
+    [F06.try1]
+    error_after = 0.012
+    error_before = 32.554
+    improved = true
+    inputs_checked = 1028
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F07]
+common_inputs = 1047
+error_original = 26.332
+
+    [F07.try1]
+    error_after = 15.909
+    error_before = 26.332
+    improved = true
+    inputs_checked = 1410
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F08]
+common_inputs = 1016
+error_original = 24.884
+
+    [F08.blind2]
+    error_after = 0.061
+    error_before = 24.884
+    improved = true
+    inputs_checked = 1162
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F08.blind3]
+    error_after = 0.027
+    error_before = 24.884
+    improved = true
+    inputs_checked = 1316
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F08.loop2]
+    error_after = 0.021
+    error_before = 24.884
+    improved = true
+    inputs_checked = 1190
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F08.loop3]
+    error_after = 0.021
+    error_before = 24.884
+    improved = true
+    inputs_checked = 1204
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+    [F08.try1]
+    error_after = 0.042
+    error_before = 24.884
+    improved = true
+    inputs_checked = 1134
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+[F09]
+common_inputs = 1016
+error_original = 25.118
+
+    [F09.blind2]
+    error_after = 0.347
+    error_before = 25.118
+    improved = true
+    inputs_checked = 1106
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F09.blind3]
+    error_after = 0.317
+    error_before = 25.118
+    improved = true
+    inputs_checked = 1176
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+    [F09.loop2]
+    error_after = 0.157
+    error_before = 25.118
+    improved = true
+    inputs_checked = 1218
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+    [F09.try1]
+    error_after = 0.178
+    error_before = 25.118
+    improved = true
+    inputs_checked = 1120
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+[F10]
+common_inputs = 1054
+error_original = 8.524
+
+    [F10.blind2]
+    error_after = 10.659
+    error_before = 8.524
+    improved = false
+    inputs_checked = 1168
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.blind3]
+    error_after = 10.65
+    error_before = 8.524
+    improved = false
+    inputs_checked = 1168
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.loop2]
+    error_after = 10.65
+    error_before = 8.524
+    improved = false
+    inputs_checked = 1168
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.loop3]
+    error_after = 10.65
+    error_before = 8.524
+    improved = false
+    inputs_checked = 1168
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.try1]
+    error_after = 10.65
+    error_before = 8.524
+    improved = false
+    inputs_checked = 1168
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+[F11]
+common_inputs = 1055
+error_original = 38.948
+
+    [F11.try1]
+    error_after = 17.854
+    error_before = 38.948
+    improved = true
+    inputs_checked = 1055
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F12]
+common_inputs = 1010
+error_original = 26.153
+
+    [F12.try1]
+    error_after = 0.347
+    error_before = 26.153
+    improved = true
+    inputs_checked = 1017
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F13]
+common_inputs = 1016
+error_original = 25.515
+
+    [F13.try1]
+    error_after = 0.292
+    error_before = 25.515
+    improved = true
+    inputs_checked = 1044
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F14]
+common_inputs = 1058
+error_original = 33.901
+
+    [F14.try1]
+    error_after = 14.53
+    error_before = 33.901
+    improved = true
+    inputs_checked = 1110
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F15]
+common_inputs = 1054
+error_original = 30.482
+
+    [F15.blind2]
+    error_after = 30.208
+    error_before = 30.482
+    improved = false
+    inputs_checked = 1418
+    ok = false
+    rejected = ""
+    same = true
+    strict = true
+
+    [F15.blind3]
+    error_after = 30.433
+    error_before = 30.482
+    improved = false
+    inputs_checked = 1314
+    ok = false
+    rejected = ""
+    same = true
+    strict = true
+
+    [F15.loop2]
+    error_after = 23.188
+    error_before = 30.482
+    improved = true
+    inputs_checked = 1470
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+    [F15.try1]
+    error_after = 30.096
+    error_before = 30.482
+    improved = false
+    inputs_checked = 1418
+    ok = false
+    rejected = ""
+    same = true
+    strict = true
+
+[F16]
+common_inputs = 1010
+error_original = 50.986
+
+    [F16.try1]
+    error_after = 0.008
+    error_before = 50.986
+    improved = true
+    inputs_checked = 1010
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F17]
+common_inputs = 1008
+error_original = 26.176
+
+    [F17.try1]
+    error_after = 0.034
+    error_before = 26.176
+    improved = true
+    inputs_checked = 1018
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F18]
+common_inputs = 1014
+error_original = 32.713
+
+    [F18.try1]
+    error_after = 0.009
+    error_before = 32.713
+    improved = true
+    inputs_checked = 1028
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F19]
+common_inputs = 1015
+error_original = 12.814
+
+    [F19.try1]
+    error_after = 0.455
+    error_before = 12.814
+    improved = true
+    inputs_checked = 1028
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F20]
+common_inputs = 1063
+error_original = 26.132
+
+    [F20.try1]
+    error_after = 15.913
+    error_before = 26.132
+    improved = true
+    inputs_checked = 1334
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F21]
+common_inputs = 1058
+error_original = 33.895
+
+    [F21.try1]
+    error_after = 14.6
+    error_before = 33.895
+    improved = true
+    inputs_checked = 1058
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F22]
+common_inputs = 1058
+error_original = 35.756
+
+    [F22.try1]
+    error_after = 14.529
+    error_before = 35.756
+    improved = true
+    inputs_checked = 1162
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F23]
+common_inputs = 1045
+error_original = 25.213
+
+    [F23.try1]
+    error_after = 0.027
+    error_before = 25.213
+    improved = true
+    inputs_checked = 1045
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F24]
+common_inputs = 1048
+error_original = 37.37
+
+    [F24.try1]
+    error_after = 0.136
+    error_before = 37.37
+    improved = true
+    inputs_checked = 1048
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F25]
+common_inputs = 1054
+error_original = 27.314
+
+    [F25.blind2]
+    error_after = 30.814
+    error_before = 27.314
+    improved = false
+    inputs_checked = 1418
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F25.blind3]
+    error_after = 27.215
+    error_before = 27.314
+    improved = false
+    inputs_checked = 1314
+    ok = false
+    rejected = ""
+    same = true
+    strict = true
+
+    [F25.loop2]
+    error_after = 23.188
+    error_before = 27.314
+    improved = true
+    inputs_checked = 1470
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+    [F25.try1]
+    error_after = 27.21
+    error_before = 27.314
+    improved = false
+    inputs_checked = 1314
+    ok = false
+    rejected = ""
+    same = true
+    strict = true
+
+[F26]
+common_inputs = 1008
+error_original = 17.009
+
+    [F26.try1]
+    error_after = 0.799
+    error_before = 17.009
+    improved = true
+    inputs_checked = 1015
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F27]
+common_inputs = 1008
+error_original = 50.552
+
+    [F27.try1]
+    error_after = 0.026
+    error_before = 50.552
+    improved = true
+    inputs_checked = 1008
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F28]
+common_inputs = 1054
+error_original = 27.286
+
+    [F28.try1]
+    error_after = 18.646
+    error_before = 27.286
+    improved = true
+    inputs_checked = 1366
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F29]
+common_inputs = 1016
+error_original = 25.334
+
+    [F29.try1]
+    error_after = 0.025
+    error_before = 25.334
+    improved = true
+    inputs_checked = 1030
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F30]
+common_inputs = 1010
+error_original = 26.14
+
+    [F30.try1]
+    error_after = 0.157
+    error_before = 26.14
+    improved = true
+    inputs_checked = 1017
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[meta]
+commit = "2b5b95f681acbbea717ea515f8db48783e52aba6"
+julia = "1.13.4"
+mode = "fresh"
+seed = "195265978280102846"

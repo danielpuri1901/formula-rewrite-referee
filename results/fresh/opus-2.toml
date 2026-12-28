@@ -1,0 +1,525 @@
+[F01]
+common_inputs = 1008
+error_original = 26.256
+
+    [F01.try1]
+    error_after = 0.02
+    error_before = 26.256
+    improved = true
+    inputs_checked = 1018
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F02]
+common_inputs = 1016
+error_original = 31.657
+
+    [F02.try1]
+    error_after = 0.0
+    error_before = 31.657
+    improved = true
+    inputs_checked = 1016
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F03]
+common_inputs = 1063
+error_original = 25.451
+
+    [F03.blind2]
+    error_after = 0.151
+    error_before = 25.451
+    improved = true
+    inputs_checked = 4842
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+    [F03.loop2]
+    error_after = 0.117
+    error_before = 25.451
+    improved = true
+    inputs_checked = 4457
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+    [F03.try1]
+    error_after = -1.0
+    error_before = -1.0
+    improved = false
+    inputs_checked = 0
+    ok = false
+    rejected = "does not parse"
+    same = false
+    strict = false
+
+[F04]
+common_inputs = 1047
+error_original = 25.631
+
+    [F04.try1]
+    error_after = 0.163
+    error_before = 25.631
+    improved = true
+    inputs_checked = 5113
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F05]
+common_inputs = 1098
+error_original = 51.623
+
+    [F05.try1]
+    error_after = 0.126
+    error_before = 51.623
+    improved = true
+    inputs_checked = 4483
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F06]
+common_inputs = 1014
+error_original = 32.554
+
+    [F06.try1]
+    error_after = 0.006
+    error_before = 32.554
+    improved = true
+    inputs_checked = 1042
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F07]
+common_inputs = 1047
+error_original = 26.332
+
+    [F07.blind2]
+    error_after = 0.159
+    error_before = 26.332
+    improved = true
+    inputs_checked = 5456
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+    [F07.loop2]
+    error_after = 0.118
+    error_before = 26.332
+    improved = true
+    inputs_checked = 4544
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+    [F07.try1]
+    error_after = -1.0
+    error_before = -1.0
+    improved = false
+    inputs_checked = 0
+    ok = false
+    rejected = "operation not allowed: <"
+    same = false
+    strict = false
+
+[F08]
+common_inputs = 1016
+error_original = 24.884
+
+    [F08.try1]
+    error_after = 0.017
+    error_before = 24.884
+    improved = true
+    inputs_checked = 1288
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F09]
+common_inputs = 1016
+error_original = 25.118
+
+    [F09.try1]
+    error_after = 0.152
+    error_before = 25.118
+    improved = true
+    inputs_checked = 1176
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F10]
+common_inputs = 1054
+error_original = 8.524
+
+    [F10.blind2]
+    error_after = 10.572
+    error_before = 8.524
+    improved = false
+    inputs_checked = 1698
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.blind3]
+    error_after = 10.569
+    error_before = 8.524
+    improved = false
+    inputs_checked = 1742
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.loop2]
+    error_after = 10.569
+    error_before = 8.524
+    improved = false
+    inputs_checked = 2036
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.loop3]
+    error_after = 10.569
+    error_before = 8.524
+    improved = false
+    inputs_checked = 2036
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.try1]
+    error_after = 10.569
+    error_before = 8.524
+    improved = false
+    inputs_checked = 1702
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+[F11]
+common_inputs = 1055
+error_original = 38.948
+
+    [F11.try1]
+    error_after = 0.024
+    error_before = 38.948
+    improved = true
+    inputs_checked = 4220
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F12]
+common_inputs = 1010
+error_original = 26.153
+
+    [F12.try1]
+    error_after = 0.347
+    error_before = 26.153
+    improved = true
+    inputs_checked = 1017
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F13]
+common_inputs = 1016
+error_original = 25.515
+
+    [F13.try1]
+    error_after = 0.192
+    error_before = 25.515
+    improved = true
+    inputs_checked = 1064
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F14]
+common_inputs = 1058
+error_original = 33.901
+
+    [F14.try1]
+    error_after = 0.341
+    error_before = 33.901
+    improved = true
+    inputs_checked = 1770
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F15]
+common_inputs = 1054
+error_original = 30.482
+
+    [F15.try1]
+    error_after = 0.036
+    error_before = 30.482
+    improved = true
+    inputs_checked = 2480
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F16]
+common_inputs = 1010
+error_original = 50.986
+
+    [F16.try1]
+    error_after = 0.01
+    error_before = 50.986
+    improved = true
+    inputs_checked = 1010
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F17]
+common_inputs = 1008
+error_original = 26.176
+
+    [F17.try1]
+    error_after = 0.017
+    error_before = 26.176
+    improved = true
+    inputs_checked = 1018
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F18]
+common_inputs = 1014
+error_original = 32.713
+
+    [F18.try1]
+    error_after = 0.011
+    error_before = 32.713
+    improved = true
+    inputs_checked = 1037
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F19]
+common_inputs = 1015
+error_original = 12.814
+
+    [F19.try1]
+    error_after = 0.077
+    error_before = 12.814
+    improved = true
+    inputs_checked = 1028
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F20]
+common_inputs = 1063
+error_original = 26.132
+
+    [F20.blind2]
+    error_after = 0.095
+    error_before = 26.132
+    improved = true
+    inputs_checked = 4111
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+    [F20.loop2]
+    error_after = 0.154
+    error_before = 26.132
+    improved = true
+    inputs_checked = 5489
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+    [F20.try1]
+    error_after = -1.0
+    error_before = -1.0
+    improved = false
+    inputs_checked = 0
+    ok = false
+    rejected = "operation not allowed: >"
+    same = false
+    strict = false
+
+[F21]
+common_inputs = 1058
+error_original = 33.895
+
+    [F21.try1]
+    error_after = 0.418
+    error_before = 33.895
+    improved = true
+    inputs_checked = 1470
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F22]
+common_inputs = 1058
+error_original = 35.756
+
+    [F22.try1]
+    error_after = 0.369
+    error_before = 35.756
+    improved = true
+    inputs_checked = 1822
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F23]
+common_inputs = 1045
+error_original = 25.213
+
+    [F23.try1]
+    error_after = 0.006
+    error_before = 25.213
+    improved = true
+    inputs_checked = 1500
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F24]
+common_inputs = 1048
+error_original = 37.37
+
+    [F24.try1]
+    error_after = 0.136
+    error_before = 37.37
+    improved = true
+    inputs_checked = 1565
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F25]
+common_inputs = 1054
+error_original = 27.314
+
+    [F25.try1]
+    error_after = 0.053
+    error_before = 27.314
+    improved = true
+    inputs_checked = 2664
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F26]
+common_inputs = 1008
+error_original = 17.009
+
+    [F26.try1]
+    error_after = 0.356
+    error_before = 17.009
+    improved = true
+    inputs_checked = 1015
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F27]
+common_inputs = 1008
+error_original = 50.552
+
+    [F27.try1]
+    error_after = 0.026
+    error_before = 50.552
+    improved = true
+    inputs_checked = 1008
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F28]
+common_inputs = 1054
+error_original = 27.286
+
+    [F28.try1]
+    error_after = 0.05
+    error_before = 27.286
+    improved = true
+    inputs_checked = 2214
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F29]
+common_inputs = 1016
+error_original = 25.334
+
+    [F29.try1]
+    error_after = 0.025
+    error_before = 25.334
+    improved = true
+    inputs_checked = 1030
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F30]
+common_inputs = 1010
+error_original = 26.14
+
+    [F30.try1]
+    error_after = 0.157
+    error_before = 26.14
+    improved = true
+    inputs_checked = 1017
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[meta]
+commit = "2b5b95f681acbbea717ea515f8db48783e52aba6"
+julia = "1.13.4"
+mode = "fresh"
+seed = "195265978280102846"
