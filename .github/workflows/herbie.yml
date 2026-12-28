@@ -46,6 +46,10 @@ jobs:
           racket --version
           racket -l herbie improve --seed 1 results/herbie-in.fpcore results/herbie-out.fpcore
           julia herbie.jl read
+          julia herbie.jl crashed
+          # The improve tool hides the reason of a crash. The shell tool prints it.
+          racket -l herbie shell --seed 1 < results/herbie-crashed.fpcore > results/herbie-crash-reasons.txt 2>&1 || true
+          cat results/herbie-crash-reasons.txt
       - uses: actions/upload-artifact@v4
         if: ${{ !inputs.smoke }}
         with:

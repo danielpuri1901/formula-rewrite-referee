@@ -33,6 +33,10 @@ function main(mode)
             println(r.body, " => ok=$(v.ok) before=$(v.before) after=$(v.after) $(v.rejected)")
             v.ok || error("Herbie smoke rewrite did not pass")
         end
+    elseif mode == "crashed"
+        status = TOML.parsefile(joinpath(ROOT, "results", "herbie-status.toml"))
+        write(joinpath(ROOT, "results", "herbie-crashed.fpcore"),
+              join([renamed(e) for e in formulas() if status[e["id"]] != "output"], "\n") * "\n")
     elseif mode == "write"
         write(joinpath(ROOT, "results", "herbie-in.fpcore"), join(map(renamed, formulas()), "\n") * "\n")
     else
