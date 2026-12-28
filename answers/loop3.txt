@@ -1,0 +1,2 @@
+F08: (abs(x) < 0.1) ? -(1/2 - 9/40 * x^2 + 27/2800 * x^4 - 27/112000 * x^6 + 1809/776160000 * x^8) : (x - sin(x)) / (x - tan(x))
+F10: exp(cp * (min(s, 0) - min(t, 0) + log1p(exp(-abs(t))) - log1p(exp(-abs(s)))) - cn * (max(s, 0) - max(t, 0) + log1p(exp(-abs(s))) - log1p(exp(-abs(t)))))
