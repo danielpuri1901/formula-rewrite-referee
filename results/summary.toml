@@ -1,0 +1,378 @@
+commit = "2b5b95f681acbbea717ea515f8db48783e52aba6"
+formulas = 30
+julia = "1.13.4"
+seed = "195265978280102846"
+
+[herbie]
+fixed = ["F01", "F02", "F06", "F12", "F14", "F18", "F19", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F29", "F30"]
+mean_error_after = 14.134
+mean_error_as_given = 3.284
+mean_error_original = 29.591
+meaning_changed = 14
+ok = 16
+passed_feedback_failed_fresh = 0
+strict = 13
+
+    [herbie.rejected_answers]
+
+[herbie_gap.F03]
+at = "a = -8.706677818234159e-227, b2 = 1.9999999999999983e-59, c = -3.689404772685262e-14"
+largest_gap_ulp = 1.1477038202260586e19
+points_without_value = 0
+
+[herbie_gap.F04]
+at = "a = -4.3542514272063e278, b = 1.8250615142271617e-124, c = 1.876521727574085e202"
+largest_gap_ulp = 5.183116524189963e18
+points_without_value = 0
+
+[herbie_gap.F05]
+at = "a = 1.7976931348623157e308, b = 8.99335774219162e-82, c = -6.292976876689758e157, d = 1.4780495645482247e216"
+largest_gap_ulp = 1.7064462772912402e19
+points_without_value = 0
+
+[herbie_gap.F07]
+at = "a = 1.743358189431513e-236, b = -5.57603471941063e-25, c = -1.0292596925621258e81"
+largest_gap_ulp = 1.3948232533945565e19
+points_without_value = 1
+
+[herbie_gap.F08]
+at = "x = -0.0009999999999999998"
+largest_gap_ulp = 24.0
+points_without_value = 0
+
+[herbie_gap.F09]
+at = "x = -0.00020791566600401347"
+largest_gap_ulp = 1.4737671e7
+points_without_value = 0
+
+[herbie_gap.F10]
+at = "cp = 6.538151693200297e-124, cn = 10294.802709664, t = -1.273705095077886e-99, s = -4.623459796819206e14"
+largest_gap_ulp = 1.4311067476467843e19
+points_without_value = 0
+
+[herbie_gap.F11]
+at = "a = 2.0399829512776665e-10, b = 2.0884172780292786e241, eps = -1.7976931348623155e308"
+largest_gap_ulp = 4.466934308590421e18
+points_without_value = 0
+
+[herbie_gap.F13]
+at = "x = -0.002"
+largest_gap_ulp = 401.0
+points_without_value = 0
+
+[herbie_gap.F15]
+at = "a = -2.254309756618618e125, b = -2.3316794898532793e64"
+largest_gap_ulp = 1.843773687445481e19
+points_without_value = 0
+
+[herbie_gap.F16]
+at = "eps = -0.9999999999999999"
+largest_gap_ulp = 1.7277395841960846e16
+points_without_value = 0
+
+[herbie_gap.F17]
+at = "N = 0.10000000000000006"
+largest_gap_ulp = 9.21742056615315e18
+points_without_value = 0
+
+[herbie_gap.F20]
+at = "a = 6.926327731507893e-282, b2 = 1.0e-152, c = 4.680788242265463e-213"
+largest_gap_ulp = 1.1665643008535362e19
+points_without_value = 1
+
+[herbie_gap.F28]
+at = "a = -2.254309756618618e125, b = -2.3316794898532793e64"
+largest_gap_ulp = 1.843773687445481e19
+points_without_value = 0
+
+[model.haiku]
+loop_beats_blind_retry = 2
+loop_useful = true
+runs = 3
+
+[model.opus]
+loop_beats_blind_retry = 1
+loop_useful = false
+runs = 3
+
+[[run]]
+both = 26
+loop_beats_blind_retry = true
+loop_beats_one_try = true
+name = "haiku-1"
+neither = 1
+only_blind_retry = 0
+only_loop = 3
+
+    [run.blind_retry]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F09", "F11", "F12", "F13", "F14", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 8.361
+    mean_error_as_given = 8.361
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 26
+    passed_feedback_failed_fresh = 0
+    strict = 25
+
+        [run.blind_retry.rejected_answers]
+
+    [run.loop]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 7.146
+    mean_error_as_given = 7.146
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 29
+    passed_feedback_failed_fresh = 0
+    strict = 27
+
+        [run.loop.rejected_answers]
+
+    [run.one_try]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F11", "F12", "F13", "F14", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 9.187
+    mean_error_as_given = 7.583
+    mean_error_original = 29.591
+    meaning_changed = 2
+    ok = 25
+    passed_feedback_failed_fresh = 0
+    strict = 25
+
+        [run.one_try.rejected_answers]
+[[run]]
+both = 27
+loop_beats_blind_retry = false
+loop_beats_one_try = true
+name = "haiku-2"
+neither = 1
+only_blind_retry = 1
+only_loop = 1
+
+    [run.blind_retry]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 8.059
+    mean_error_as_given = 8.059
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 28
+    passed_feedback_failed_fresh = 0
+    strict = 27
+
+        [run.blind_retry.rejected_answers]
+
+    [run.loop]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 7.516
+    mean_error_as_given = 7.516
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 28
+    passed_feedback_failed_fresh = 0
+    strict = 26
+
+        [run.loop.rejected_answers]
+
+    [run.one_try]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F09", "F11", "F12", "F13", "F14", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 8.454
+    mean_error_as_given = 7.766
+    mean_error_original = 29.591
+    meaning_changed = 1
+    ok = 26
+    passed_feedback_failed_fresh = 0
+    strict = 25
+
+        [run.one_try.rejected_answers]
+[[run]]
+both = 26
+loop_beats_blind_retry = true
+loop_beats_one_try = true
+name = "haiku-3"
+neither = 1
+only_blind_retry = 1
+only_loop = 2
+
+    [run.blind_retry]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F11", "F12", "F13", "F14", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F29", "F30"]
+    mean_error_after = 7.841
+    mean_error_as_given = 7.841
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 27
+    passed_feedback_failed_fresh = 0
+    strict = 25
+
+        [run.blind_retry.rejected_answers]
+
+    [run.loop]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 7.197
+    mean_error_as_given = 7.197
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 28
+    passed_feedback_failed_fresh = 0
+    strict = 27
+
+        [run.loop.rejected_answers]
+        "does not parse" = 1
+
+    [run.one_try]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F11", "F12", "F13", "F14", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F26", "F27", "F29", "F30"]
+    mean_error_after = 9.56
+    mean_error_as_given = 7.816
+    mean_error_original = 29.591
+    meaning_changed = 3
+    ok = 24
+    passed_feedback_failed_fresh = 0
+    strict = 24
+
+        [run.one_try.rejected_answers]
+[[run]]
+both = 28
+loop_beats_blind_retry = true
+loop_beats_one_try = true
+name = "opus-1"
+neither = 1
+only_blind_retry = 0
+only_loop = 1
+
+    [run.blind_retry]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 2.505
+    mean_error_as_given = 2.505
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 28
+    passed_feedback_failed_fresh = 0
+    strict = 22
+
+        [run.blind_retry.rejected_answers]
+        "operation not allowed: <" = 6
+        "operation not allowed: >" = 1
+
+    [run.loop]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 1.207
+    mean_error_as_given = 1.207
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 29
+    passed_feedback_failed_fresh = 0
+    strict = 22
+
+        [run.loop.rejected_answers]
+        "operation not allowed: <" = 3
+
+    [run.one_try]
+    fixed = ["F01", "F02", "F05", "F06", "F07", "F08", "F09", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 4.198
+    mean_error_as_given = 4.266
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 26
+    passed_feedback_failed_fresh = 0
+    strict = 20
+
+        [run.one_try.rejected_answers]
+        "operation not allowed: <" = 3
+[[run]]
+both = 29
+loop_beats_blind_retry = false
+loop_beats_one_try = true
+name = "opus-2"
+neither = 1
+only_blind_retry = 0
+only_loop = 0
+
+    [run.blind_retry]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 0.402
+    mean_error_as_given = 0.402
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 29
+    passed_feedback_failed_fresh = 0
+    strict = 21
+
+        [run.blind_retry.rejected_answers]
+        "does not parse" = 1
+        "operation not allowed: <" = 1
+        "operation not allowed: >" = 1
+
+    [run.loop]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 0.402
+    mean_error_as_given = 0.402
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 29
+    passed_feedback_failed_fresh = 0
+    strict = 21
+
+        [run.loop.rejected_answers]
+        "does not parse" = 1
+        "operation not allowed: <" = 1
+        "operation not allowed: >" = 1
+
+    [run.one_try]
+    fixed = ["F01", "F02", "F04", "F05", "F06", "F08", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 2.986
+    mean_error_as_given = 3.054
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 26
+    passed_feedback_failed_fresh = 0
+    strict = 18
+
+        [run.one_try.rejected_answers]
+        "does not parse" = 1
+        "operation not allowed: <" = 1
+        "operation not allowed: >" = 1
+[[run]]
+both = 29
+loop_beats_blind_retry = false
+loop_beats_one_try = true
+name = "opus-3"
+neither = 1
+only_blind_retry = 0
+only_loop = 0
+
+    [run.blind_retry]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 0.403
+    mean_error_as_given = 0.403
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 29
+    passed_feedback_failed_fresh = 0
+    strict = 23
+
+        [run.blind_retry.rejected_answers]
+        "operation not allowed: <" = 1
+
+    [run.loop]
+    fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 0.403
+    mean_error_as_given = 0.403
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 29
+    passed_feedback_failed_fresh = 0
+    strict = 23
+
+        [run.loop.rejected_answers]
+        "operation not allowed: <" = 1
+
+    [run.one_try]
+    fixed = ["F01", "F02", "F03", "F05", "F06", "F07", "F08", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+    mean_error_after = 1.253
+    mean_error_as_given = 1.321
+    mean_error_original = 29.591
+    meaning_changed = 0
+    ok = 28
+    passed_feedback_failed_fresh = 0
+    strict = 22
+
+        [run.one_try.rejected_answers]
+        "operation not allowed: <" = 1

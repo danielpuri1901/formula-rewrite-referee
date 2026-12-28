@@ -8,35 +8,64 @@ Question: does feedback from a referee help a small model to rewrite formulas th
 
 The line at the top stays until a second check of these results is complete.
 
-On 30 formulas and on inputs that no arm saw, the number of formulas that became more accurate and still mean the same was:
+Formulas that became more accurate and still mean the same, of 30, on inputs that no arm saw:
 
-- Feedback loop: 29 of 30.
-- Blind retry: 26 of 30.
-- One try: 25 of 30.
-- Herbie 2.3: 16 of 30.
+| Model, run | One try | Feedback loop | Blind retry |
+|---|---|---|---|
+| Opus 5.6, run 1 | 26 | 29 | 28 |
+| Opus 5.6, run 2 | 26 | 29 | 29 |
+| Opus 5.6, run 3 | 28 | 29 | 29 |
+| Haiku, run 1 | 25 | 29 | 26 |
+| Haiku, run 2 | 26 | 28 | 28 |
+| Haiku, run 3 | 24 | 28 | 27 |
 
-![Bar chart of the four arms](results/chart.svg)
+Herbie 2.3 fixed 16 of 30.
 
-By the rule below, the loop did not fail.
-It beats one try and it beats blind retry.
+![Bar chart of all arms and runs](results/chart.svg)
 
-Do not read much into this.
-The loop beats blind retry by 3 formulas: F08, F15 and F25.
-F15 and F25 are two forms of the same polynomial (Rump's example).
-They were in one prompt, and the model gave the same answer for both.
-So the difference between the loop and blind retry rests on 2 model calls.
-It is a sign that feedback can help. It is not proof.
+The rule was set before the runs: the loop is useful for a model only if it beats blind retry in at least two of three runs.
 
-Herbie made all 30 formulas more accurate.
-On 14 of them the referee found that the meaning changed by more than 4 ULP.
-In the cases I opened (F13, F16, F17), the cause is a truncated series: a small mean error, but not the same value.
-This rule is the paper's rule for equivalence. Herbie does not aim at it.
+- **Opus 5.6: not useful.** The loop beats blind retry in 1 of 3 runs.
+- **Haiku: useful by the rule.** The loop beats blind retry in 2 of 3 runs. The margins are 3, 0 and 1 formulas, so this is a weak sign.
 
-"Fixed" does not mean accurate.
-For example, the loop's answer for F15 passes, and its mean error is still about 22 bits.
+The loop beats one try in all six runs.
+It contains the first try, so that comparison favours it.
 
-The run used 17 of the 60 allowed model calls, with no repeats.
-The model was `claude-haiku-5-5` through `claude -p`, on 28 December 2026.
+### Opus had little room left
+
+No arm fixed F10, so 29 is the highest count in these runs.
+Opus reached 28 or 29 with blind retry, so the loop could add at most one formula.
+The mean error after the rewrite shows a little more.
+It is in bits, the originals have 29.6, and a rewrite that does not pass counts as the original.
+
+| Opus run | One try | Feedback loop | Blind retry |
+|---|---|---|---|
+| 1 | 4.2 | 1.2 | 2.5 |
+| 2 | 3.0 | 0.4 | 0.4 |
+| 3 | 1.3 | 0.4 | 0.4 |
+
+For comparison, the Haiku loop has 7.1 to 7.5.
+
+### Most Opus failures on the first try were a rule of our referee
+
+Apart from F10, every formula that Opus failed with one try was rejected before any check of the mathematics.
+The referee compares numbers only.
+Opus sometimes compared two conditions, as in `(a < 0) != (c < 0)`, and once wrote `\|\|` where Julia needs `||`.
+The prompt did not say that conditions cannot be compared.
+The rule was not changed after the runs started.
+
+So for Opus, the step from one try to any retry mostly measures a second chance to write allowed syntax.
+The feedback names the rejected operation, and blind retry gets no hint.
+
+### Herbie
+
+Herbie has a mean error of 3.3 bits when every answer is taken as given. That is better than Haiku.
+But on 14 formulas the referee found that the meaning changed by more than 4 ULP.
+We added this check after the first result: the largest gap over the tested inputs.
+It is 24 ULP for F08 and 401 ULP for F13, which is a truncated series.
+On 10 of the 14 formulas it is more than 10^18 ULP, so the value is completely wrong at some input.
+The table is at the end of "All results".
+The 4 ULP rule is the paper's rule for equivalence, and Herbie does not aim at it.
 
 ## Set before the first run
 
@@ -77,64 +106,143 @@ We had made no call to Opus.
 - We also report the mean error after the rewrite, over the 30 formulas. A rewrite that does not pass counts with the error of the original. A second column takes every answer as given.
 - Added after the first result, and not part of the number: for each formula where Herbie changed the meaning, the largest gap in ULP.
 
+## The first run
+
+The first fresh judgement covered Haiku run 1 and Herbie.
+It gave 29 for the loop, 26 for blind retry, 25 for one try and 16 for Herbie.
+The new judgement, on new inputs, gives the same four counts.
+The old files are in `results/first-fresh-haiku-1/`.
+
 ## All results
 
 <!-- results -->
-| Arm | More accurate and same meaning | Also equal to 2^-100 | More accurate, meaning changed | Passed feedback inputs, failed fresh |
-|---|---|---|---|---|
-| one try | 25 of 30 | 25 of 30 | 2 | 0 |
-| loop | 29 of 30 | 27 of 30 | 0 | 0 |
-| blind retry | 26 of 30 | 25 of 30 | 0 | 0 |
-| Herbie | 16 of 30 | 13 of 30 | 14 | 0 |
+Formulas that became more accurate and still mean the same, of 30:
 
-| Loop against blind retry | Formulas |
-|---|---|
-| Only the loop fixed it | 3 |
-| Only blind retry fixed it | 0 |
-| Both | 26 |
-| Neither | 1 |
+| Run | One try | Loop | Blind retry | Only loop | Only blind retry |
+|---|---|---|---|---|---|
+| haiku-1 | 25 | 29 | 26 | 3 | 0 |
+| haiku-2 | 26 | 28 | 28 | 1 | 1 |
+| haiku-3 | 24 | 28 | 27 | 2 | 1 |
+| opus-1 | 26 | 29 | 28 | 1 | 0 |
+| opus-2 | 26 | 29 | 29 | 0 | 0 |
+| opus-3 | 28 | 29 | 29 | 0 | 0 |
+| Herbie | 16 |  |  |  |  |
 
-| Formula | one try | loop | blind retry | Herbie |
-|---|---|---|---|---|
-| F01 NMSE problem 3.3.6 | fixed | fixed | fixed | fixed |
-| F02 NMSE example 3.7 | fixed | fixed | fixed | fixed |
-| F03 NMSE problem 3.2.1, positive | fixed | fixed | fixed | - |
-| F04 NMSE p42, positive | fixed | fixed | fixed | - |
-| F05 An eigenvalue calculation from TNG | fixed | fixed | fixed | - |
-| F06 NMSE problem 3.4.4 | fixed | fixed | fixed | fixed |
-| F07 NMSE p42, negative | fixed | fixed | fixed | - |
-| F08 NMSE problem 3.4.5 | - | fixed | - | - |
-| F09 NMSE example 3.9 | - | fixed | fixed | - |
-| F10 Probabilities in a clustering algorithm | - | - | - | - |
-| F11 NMSE problem 3.4.2 | fixed | fixed | fixed | - |
-| F12 NMSE problem 3.3.4 | fixed | fixed | fixed | fixed |
-| F13 NMSE problem 3.4.1 | fixed | fixed | fixed | - |
-| F14 NMSE example 3.3 | fixed | fixed | fixed | fixed |
-| F15 Rump's example revisited for floating point | - | fixed | - | - |
-| F16 NMSE problem 3.4.3 | fixed | fixed | fixed | - |
-| F17 NMSE example 3.8 | fixed | fixed | fixed | - |
-| F18 NMSE section 3.11 | fixed | fixed | fixed | fixed |
-| F19 NMSE problem 3.3.1 | fixed | fixed | fixed | fixed |
-| F20 NMSE problem 3.2.1, negative | fixed | fixed | fixed | - |
-| F21 NMSE problem 3.3.2 | fixed | fixed | fixed | fixed |
-| F22 NMSE problem 3.3.5 | fixed | fixed | fixed | fixed |
-| F23 NMSE section 3.5 | fixed | fixed | fixed | fixed |
-| F24 Complex sine and cosine | fixed | fixed | fixed | fixed |
-| F25 Rump's example, from C program | - | fixed | - | fixed |
-| F26 NMSE example 3.6 | fixed | fixed | fixed | fixed |
-| F27 NMSE example 3.10 | fixed | fixed | fixed | fixed |
-| F28 Rump's example, with pow | fixed | fixed | fixed | - |
-| F29 NMSE example 3.4 | fixed | fixed | fixed | fixed |
-| F30 NMSE example 3.1 | fixed | fixed | fixed | fixed |
+Also equal to 2^-100:
+
+| Run | One try | Loop | Blind retry |
+|---|---|---|---|
+| haiku-1 | 25 | 27 | 25 |
+| haiku-2 | 25 | 26 | 27 |
+| haiku-3 | 24 | 27 | 25 |
+| opus-1 | 20 | 22 | 22 |
+| opus-2 | 18 | 21 | 21 |
+| opus-3 | 22 | 23 | 23 |
+| Herbie | 13 |  |  |
+
+More accurate, meaning changed:
+
+| Run | One try | Loop | Blind retry |
+|---|---|---|---|
+| haiku-1 | 2 | 0 | 0 |
+| haiku-2 | 1 | 0 | 0 |
+| haiku-3 | 3 | 0 | 0 |
+| opus-1 | 0 | 0 | 0 |
+| opus-2 | 0 | 0 | 0 |
+| opus-3 | 0 | 0 | 0 |
+| Herbie | 14 |  |  |
+
+Passed the feedback inputs, failed the fresh ones:
+
+| Run | One try | Loop | Blind retry |
+|---|---|---|---|
+| haiku-1 | 0 | 0 | 0 |
+| haiku-2 | 0 | 0 | 0 |
+| haiku-3 | 0 | 0 | 0 |
+| opus-1 | 0 | 0 | 0 |
+| opus-2 | 0 | 0 | 0 |
+| opus-3 | 0 | 0 | 0 |
+| Herbie | 0 |  |  |
+
+Mean error in bits over the 30 formulas. The originals have 29.591. First number: a rewrite that does not pass counts as the original. Second number: every answer as given.
+
+| Run | One try | Loop | Blind retry |
+|---|---|---|---|
+| haiku-1 | 9.187 / 7.583 | 7.146 / 7.146 | 8.361 / 8.361 |
+| haiku-2 | 8.454 / 7.766 | 7.516 / 7.516 | 8.059 / 8.059 |
+| haiku-3 | 9.56 / 7.816 | 7.197 / 7.197 | 7.841 / 7.841 |
+| opus-1 | 4.198 / 4.266 | 1.207 / 1.207 | 2.505 / 2.505 |
+| opus-2 | 2.986 / 3.054 | 0.402 / 0.402 | 0.402 / 0.402 |
+| opus-3 | 1.253 / 1.321 | 0.403 / 0.403 | 0.403 / 0.403 |
+| Herbie | 14.134 / 3.284 |  |  |
+
+Runs that fixed each formula:
+
+| Formula | haiku one try | haiku loop | haiku blind retry | opus one try | opus loop | opus blind retry | Herbie |
+|---|---|---|---|---|---|---|---|
+| F01 NMSE problem 3.3.6 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F02 NMSE example 3.7 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F03 NMSE problem 3.2.1, positive | 3 | 3 | 3 | 1 | 3 | 3 | 0 |
+| F04 NMSE p42, positive | 3 | 3 | 3 | 1 | 3 | 3 | 0 |
+| F05 An eigenvalue calculation from TNG | 3 | 3 | 3 | 3 | 3 | 3 | 0 |
+| F06 NMSE problem 3.4.4 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F07 NMSE p42, negative | 3 | 3 | 3 | 2 | 3 | 3 | 0 |
+| F08 NMSE problem 3.4.5 | 0 | 2 | 1 | 3 | 3 | 3 | 0 |
+| F09 NMSE example 3.9 | 1 | 3 | 3 | 3 | 3 | 3 | 0 |
+| F10 Probabilities in a clustering algorithm | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| F11 NMSE problem 3.4.2 | 3 | 3 | 3 | 2 | 3 | 2 | 0 |
+| F12 NMSE problem 3.3.4 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F13 NMSE problem 3.4.1 | 3 | 3 | 3 | 3 | 3 | 3 | 0 |
+| F14 NMSE example 3.3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F15 Rump's example revisited for floating point | 0 | 3 | 1 | 3 | 3 | 3 | 0 |
+| F16 NMSE problem 3.4.3 | 3 | 3 | 3 | 3 | 3 | 3 | 0 |
+| F17 NMSE example 3.8 | 3 | 3 | 3 | 3 | 3 | 3 | 0 |
+| F18 NMSE section 3.11 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F19 NMSE problem 3.3.1 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F20 NMSE problem 3.2.1, negative | 3 | 3 | 3 | 2 | 3 | 3 | 0 |
+| F21 NMSE problem 3.3.2 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F22 NMSE problem 3.3.5 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F23 NMSE section 3.5 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F24 Complex sine and cosine | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F25 Rump's example, from C program | 0 | 2 | 2 | 3 | 3 | 3 | 1 |
+| F26 NMSE example 3.6 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F27 NMSE example 3.10 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F28 Rump's example, with pow | 2 | 3 | 2 | 3 | 3 | 3 | 0 |
+| F29 NMSE example 3.4 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+| F30 NMSE example 3.1 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
+
+Added after the first result, not part of the number. Where Herbie was more accurate but changed the meaning, the largest gap to the reference (the limit is 4 ULP):
+
+| Formula | Largest gap in ULP | Inputs with no value | Input with the largest gap |
+|---|---|---|---|
+| F03 | 1.1e19 | 0 | a = -8.706677818234159e-227, b2 = 1.9999999999999983e-59, c = -3.689404772685262e-14 |
+| F04 | 5.2e18 | 0 | a = -4.3542514272063e278, b = 1.8250615142271617e-124, c = 1.876521727574085e202 |
+| F05 | 1.7e19 | 0 | a = 1.7976931348623157e308, b = 8.99335774219162e-82, c = -6.292976876689758e157, d = 1.4780495645482247e216 |
+| F07 | 1.4e19 | 1 | a = 1.743358189431513e-236, b = -5.57603471941063e-25, c = -1.0292596925621258e81 |
+| F08 | 24 | 0 | x = -0.0009999999999999998 |
+| F09 | 1.5e7 | 0 | x = -0.00020791566600401347 |
+| F10 | 1.4e19 | 0 | cp = 6.538151693200297e-124, cn = 10294.802709664, t = -1.273705095077886e-99, s = -4.623459796819206e14 |
+| F11 | 4.5e18 | 0 | a = 2.0399829512776665e-10, b = 2.0884172780292786e241, eps = -1.7976931348623155e308 |
+| F13 | 401 | 0 | x = -0.002 |
+| F15 | 1.8e19 | 0 | a = -2.254309756618618e125, b = -2.3316794898532793e64 |
+| F16 | 1.7e16 | 0 | eps = -0.9999999999999999 |
+| F17 | 9.2e18 | 0 | N = 0.10000000000000006 |
+| F20 | 1.2e19 | 1 | a = 6.926327731507893e-282, b2 = 1.0e-152, c = 4.680788242265463e-213 |
+| F28 | 1.8e19 | 0 | a = -2.254309756618618e125, b = -2.3316794898532793e64 |
 <!-- /results -->
 
-The raw results are in `results/fresh.toml` and `results/summary.toml`.
-Every prompt and raw answer is in `calls.jsonl`.
-The fresh inputs have their seed from commit `9d0e33ac3c56e45555043382f7376a56ac6760f0`, which holds all answers.
+The raw results are in `results/fresh/`, one file for each run, and in `results/summary.toml`.
+Every prompt and raw answer is in `runs/<run>/calls.jsonl`.
+The fresh inputs have their seed from commit `2b5b95f681acbbea717ea515f8db48783e52aba6`, which holds all answers.
+The six runs used 98 model calls, with no repeats and no failed calls, on 28 December 2026.
+The models were `claude-opus-5-6` and `claude-haiku-5-5`, both through `claude -p` with no tools.
+
+The table script failed once after the judgement, on a sort.
+We fixed `report.jl` and built the tables from the saved results. The judgement was not run again.
 
 ## How it works
 
-1. `select.jl` takes 30 formulas from FPBench by rule: a mean error of at least 5 bits, then a seeded random order. 34 formulas qualified.
+1. `select.jl` took 30 formulas from FPBench by rule: a mean error of at least 5 bits, then a seeded random order. 34 formulas qualified.
 2. The model writes one line of Julia for each formula. Three formulas share one prompt.
 3. `src/referee.jl` reads that line as text. It rebuilds it from allowed operations only, and rejects everything else.
 4. The same function runs on `Float64` and on `BigFloat`.
@@ -178,17 +286,19 @@ Where Julia did not help:
 
 ## How to run it
 
-Everything runs in GitHub Actions on `ubuntu-24.04` with Julia 1.13.4.
+The judging runs in GitHub Actions on `ubuntu-24.04` with Julia 1.13.4.
 
 ```sh
-julia selfcheck.jl                    # planted mistakes must be caught
-julia judge.jl fresh 9d0e33ac3c56e45555043382f7376a56ac6760f0
-julia report.jl                       # summary, table and chart
+julia selfcheck.jl                  # planted mistakes must be caught
+sha=2b5b95f681acbbea717ea515f8db48783e52aba6
+for run in haiku-1 haiku-2 haiku-3 opus-1 opus-2 opus-3 herbie; do julia judge.jl fresh $run $sha; done
+julia herbie_gap.jl $sha
+julia report.jl                     # summary, table and chart
 ```
 
-The workflow `referee` runs the checks on each push.
+The workflow `referee` runs the checks on each push, and judges the runs in parallel jobs.
 The workflow `herbie` installs Herbie and writes its rewrites.
-`run_rounds.py` makes the model calls. It stops on a round that is already judged, so a new model run needs an empty `answers/`, `calls.jsonl` and `results/feedback.toml`.
+`run_rounds.py ask` makes the model calls and skips a round that is already judged. A new model run needs a new folder name.
 
 Herbie 2.3 does not pin its library Rival 3.
 With the newest Rival 3, it crashed on 6 of the 30 formulas.
@@ -198,12 +308,13 @@ The workflow takes Rival 3 as it was at the Herbie release, and then all 30 form
 
 - 24 of the 30 formulas come from one textbook (Hamming). Herbie's own benchmarks contain them, and a model has probably seen the usual fixes.
 - 3 formulas are forms of Rump's example (F15, F25, F28). F03 and F20, and F04 and F07, are plus and minus roots of one equation. The rule chose them, so they stay.
-- One small model, one run, and three formulas in each prompt.
+- Three runs for each model give little spread. Three formulas share each prompt, so their answers are not independent.
+- The second plan was written after we saw the Haiku result of run 1.
 - Herbie gets one seed. The paper keeps the best of five.
 - Inputs are uniform over bit patterns, so most are very large or very small. A good mean error says little about ordinary values.
 - Sampling is not proof. A branch that runs only in `Float64` is checked for accuracy, not for meaning.
 - Feedback and fresh inputs share the special values, such as 0 and 1.
-- The stricter verdict (2^-100) removes 2 of the loop's 29: F08 and F09 use series.
+- The stricter verdict (2^-100) lowers the Opus loop to 21 to 23. Opus often uses approximations that are good to 4 ULP only.
 
 ## Paper and this repository
 
@@ -212,7 +323,7 @@ The paper is [arXiv 2604.04854](https://arxiv.org/abs/2604.04854), "Assessing La
 | Item | Paper | Ours | Gap |
 |---|---|---|---|
 | Formulas | 2,037 composed expressions | 30 FPBench formulas | Far smaller and easier |
-| Models | 4 models | 1 small model | One model only |
+| Models | 4 models | Opus 5.6 and Haiku, 3 runs each | Two models |
 | Equivalence | SymPy check, then 4 ULP on samples | 4 ULP on samples, plus a 2^-100 verdict | No symbolic check |
 | Domain | May grow, may not shrink | The same | None |
 | Reference | Fixed 256 bits | 2,400 bits or more, until it settles | Ours is stricter |
@@ -222,8 +333,7 @@ The paper is [arXiv 2604.04854](https://arxiv.org/abs/2604.04854), "Assessing La
 | Loop | Up to 5 turns, best kept | Up to 3 turns, plus blind retry | The control is new here |
 
 The paper reports 67.2% for models and 93.7% for Herbie.
-Our shares are higher for the model and lower for Herbie with the meaning rule.
-The formulas and the "improved" rule are different, so do not compare the numbers.
+Our formulas and our "improved" rule are different, so do not compare the numbers.
 
 ## Credits and similar work
 
