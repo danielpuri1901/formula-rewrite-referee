@@ -1,12 +1,13 @@
-Work in progress, no results yet.
-
 # formula-rewrite-referee
 
 Question: does feedback from a referee help a small model to rewrite formulas that lose accuracy in floating point, without changing what they mean?
 
 ## Result
 
-The line at the top stays until a second check of these results is complete.
+**In short:** Opus 5.6 fixes almost everything with one try, so feedback has nothing to add.
+Haiku gains a little from feedback.
+Herbie, the classic tool, lowers the mean error of all 30 formulas, but for 14 of them its value is off by more than 4 ULP at some input.
+ULP counts the steps between neighbouring `Float64` numbers.
 
 Formulas that became more accurate and still mean the same, of 30, on inputs that no arm saw:
 
@@ -54,7 +55,13 @@ Opus sometimes compared two conditions, as in `(a < 0) != (c < 0)`, and once wro
 The prompt did not say that conditions cannot be compared.
 The rule was not changed after the runs started.
 
-So for Opus, the step from one try to any retry mostly measures a second chance to write allowed syntax.
+After the results, we checked those answers again.
+`grammar_check.jl` spells out the comparison of two conditions with `&&` and `||`, and gives the answer to the same referee with the same inputs.
+All 11 refused Opus answers then pass, 7 of them first tries (`results/grammar-check.toml`).
+With that change, Opus would fix 29 of 30 with one try in all three runs.
+The table above keeps the registered count.
+
+So for Opus, the step from one try to any retry measures a second chance to write allowed syntax, not better mathematics.
 The feedback names the rejected operation, and blind retry gets no hint.
 
 ### Herbie

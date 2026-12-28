@@ -1,0 +1,120 @@
+
+[haiku-3."F08 loop2"]
+error_after = -1.0
+error_before = -1.0
+improved = false
+inputs_checked = 0
+ok = false
+rejected = "syntax not allowed: $"
+same = false
+strict = false
+
+[opus-1."F03 blind2"]
+error_after = 0.188
+error_before = 25.451
+improved = true
+inputs_checked = 6452
+ok = true
+rejected = ""
+same = true
+strict = true
+
+[opus-1."F03 try1"]
+error_after = 0.149
+error_before = 25.451
+improved = true
+inputs_checked = 5777
+ok = true
+rejected = ""
+same = true
+strict = true
+
+[opus-1."F04 blind2"]
+error_after = 0.138
+error_before = 25.631
+improved = true
+inputs_checked = 6518
+ok = true
+rejected = ""
+same = true
+strict = true
+
+[opus-1."F04 try1"]
+error_after = 0.146
+error_before = 25.631
+improved = true
+inputs_checked = 5961
+ok = true
+rejected = ""
+same = true
+strict = true
+
+[opus-1."F11 blind2"]
+error_after = 0.012
+error_before = 38.948
+improved = true
+inputs_checked = 4117
+ok = true
+rejected = ""
+same = true
+strict = false
+
+[opus-1."F11 blind3"]
+error_after = 0.016
+error_before = 38.948
+improved = true
+inputs_checked = 3826
+ok = true
+rejected = ""
+same = true
+strict = false
+
+[opus-1."F11 try1"]
+error_after = 0.024
+error_before = 38.948
+improved = true
+inputs_checked = 3341
+ok = true
+rejected = ""
+same = true
+strict = false
+
+[opus-2."F03 try1"]
+error_after = 0.167
+error_before = 25.451
+improved = true
+inputs_checked = 5355
+ok = true
+rejected = ""
+same = true
+strict = true
+
+[opus-2."F07 try1"]
+error_after = 0.158
+error_before = 26.332
+improved = true
+inputs_checked = 6565
+ok = true
+rejected = ""
+same = true
+strict = true
+
+[opus-2."F20 try1"]
+error_after = 0.154
+error_before = 26.132
+improved = true
+inputs_checked = 5375
+ok = true
+rejected = ""
+same = true
+strict = true
+
+[opus-3."F04 try1"]
+error_after = 0.148
+error_before = 25.631
+improved = true
+inputs_checked = 6684
+ok = true
+rejected = ""
+same = true
+strict = true
