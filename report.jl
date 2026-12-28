@@ -107,7 +107,7 @@ function draw()
         if haskey(s, "herbie_gap")
             println(io, "\nAdded after the first result, not part of the number. Where Herbie was more accurate but changed the meaning, the largest gap to the reference (the limit is 4 ULP):\n")
             println(io, header(["Formula", "Largest gap in ULP", "Inputs with no value", "Input with the largest gap"]))
-            for (id, g) in sort(collect(s["herbie_gap"]))
+            for (id, g) in sort(collect(s["herbie_gap"]); by=first)
                 gap = g["largest_gap_ulp"]
                 println(io, row([id, gap < 1e6 ? string(round(Int, gap)) : string(round(gap, sigdigits=2)), g["points_without_value"], g["at"]]))
             end

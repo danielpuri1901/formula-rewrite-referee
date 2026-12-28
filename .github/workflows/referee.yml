@@ -33,11 +33,21 @@ jobs:
           cp -r . /tmp/smoke && cd /tmp/smoke && rm -rf runs results/fresh && mkdir -p runs/opus-1/answers runs/herbie/answers
           printf 'F01: log1p(1 / N)\nF02: expm1(x)\nF30: nonsense(x)\n' > runs/opus-1/answers/try1.txt
           for i in $(seq -w 1 30); do echo "F$i: 0"; done > runs/herbie/answers/herbie.txt
-          sed -i 's/^F02: .*/F02: x + x * x \/ 2/' runs/herbie/answers/herbie.txt
+          sed -i 's/^F02: .*/F02: x + x * x \/ 2/; s/^F01: .*/F01: N > 1 ? 1 \/ N : log1p(N) - log(N)/' runs/herbie/answers/herbie.txt
           dummy=0000000000000001  # a fixed dummy seed: the real one is used once
           for run in opus-1 herbie; do julia judge.jl feedback $run; julia judge.jl fresh $run $dummy; done
           julia herbie_gap.jl $dummy
           julia report.jl
+      - name: Tables and chart from the committed results, without judging again
+        if: ${{ !inputs.fresh && hashFiles('results/fresh/*.toml') != '' }}
+        run: |
+          julia report.jl
+          mkdir -p out && cp --parents results/summary.toml results/table.md results/chart.svg out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-from-files
+          path: out/
+          if-no-files-found: ignore
   judge:
     needs: checks
     runs-on: ubuntu-24.04
