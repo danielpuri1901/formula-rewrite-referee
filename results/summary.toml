@@ -1,0 +1,50 @@
+commit = "9d0e33ac3c56e45555043382f7376a56ac6760f0"
+formulas = 30
+julia = "1.13.4"
+seed = "707314983029272133"
+
+[[arm]]
+fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F11", "F12", "F13", "F14", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F26", "F27", "F28", "F29", "F30"]
+more_accurate_but_meaning_changed = 2
+name = "one try"
+ok = 25
+passed_feedback_failed_fresh = 0
+strict = 25
+
+    [arm.rejected_answers]
+[[arm]]
+fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F28", "F29", "F30"]
+more_accurate_but_meaning_changed = 0
+name = "loop"
+ok = 29
+passed_feedback_failed_fresh = 0
+strict = 27
+
+    [arm.rejected_answers]
+[[arm]]
+fixed = ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F09", "F11", "F12", "F13", "F14", "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23", "F24", "F26", "F27", "F28", "F29", "F30"]
+more_accurate_but_meaning_changed = 0
+name = "blind retry"
+ok = 26
+passed_feedback_failed_fresh = 0
+strict = 25
+
+    [arm.rejected_answers]
+[[arm]]
+fixed = ["F01", "F02", "F06", "F12", "F14", "F18", "F19", "F21", "F22", "F23", "F24", "F25", "F26", "F27", "F29", "F30"]
+more_accurate_but_meaning_changed = 14
+name = "Herbie"
+ok = 16
+passed_feedback_failed_fresh = 0
+strict = 13
+
+    [arm.rejected_answers]
+
+[herbie_status]
+output = 30
+
+[loop_against_blind_retry]
+both = 26
+neither = 1
+only_blind_retry = 0
+only_loop = 3
