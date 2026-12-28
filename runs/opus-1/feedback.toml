@@ -32,6 +32,28 @@ error_original = 33.715
 common_inputs = 1059
 error_original = 26.51
 
+    [F03.blind2]
+    error_after = -1.0
+    error_before = -1.0
+    improved = false
+    inputs_checked = 0
+    message = "The referee rejected your answer: operation not allowed: <."
+    ok = false
+    rejected = "operation not allowed: <"
+    same = false
+    strict = false
+
+    [F03.loop2]
+    error_after = 0.138
+    error_before = 26.51
+    improved = true
+    inputs_checked = 5723
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.51, your answer 0.138.\nAt a = -6.998955876801593e-20, b2 = 3.2609975727894024e-153, c = 1.1659208419524662e187: the correct value is -1.290677993028823e103, in Float64 your answer gives -1.2906779930288226e103.\nAt a = -4.918282560421604e283, b2 = 1.2796277967640617e73, c = 1.0785774485357355e170: the correct value is -1.480876801887882e-57, in Float64 your answer gives -1.4808768018878816e-57.\nAt a = 1.0900222717898675e-71, b2 = 8.810696030378781e60, c = -4.764979428453658e298: the correct value is 6.61169527345627e184, in Float64 your answer gives 6.6116952734562716e184."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
     [F03.try1]
     error_after = -1.0
     error_before = -1.0
@@ -46,6 +68,28 @@ error_original = 26.51
 [F04]
 common_inputs = 1043
 error_original = 26.856
+
+    [F04.blind2]
+    error_after = -1.0
+    error_before = -1.0
+    improved = false
+    inputs_checked = 0
+    message = "The referee rejected your answer: operation not allowed: <."
+    ok = false
+    rejected = "operation not allowed: <"
+    same = false
+    strict = false
+
+    [F04.loop2]
+    error_after = 0.153
+    error_before = 26.856
+    improved = true
+    inputs_checked = 6023
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.856, your answer 0.153.\nAt a = -6.998955876801593e-20, b = 3.2609975727894024e-153, c = 1.1659208419524662e187: the correct value is -1.290677993028823e103, in Float64 your answer gives -1.2906779930288226e103.\nAt a = -3.0336260189501724e300, b = -6.020459529100032e-291, c = 8.954599389885874e167: the correct value is -5.4330294645676525e-67, in Float64 your answer gives -5.433029464567654e-67.\nAt a = 1.1529881418740076e-70, b = -7.595839324247965e-121, c = -7.506728210274997e207: the correct value is 8.068873849063931e138, in Float64 your answer gives 8.068873849063928e138."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
 
     [F04.try1]
     error_after = -1.0
@@ -137,6 +181,28 @@ error_original = 26.02
 common_inputs = 1054
 error_original = 7.295
 
+    [F10.blind2]
+    error_after = 10.821
+    error_before = 7.295
+    improved = false
+    inputs_checked = 2026
+    message = """Verdict: NOT the same mathematical value as the original (or undefined where the original is defined); NOT more accurate (needs at least 1 bit less mean error).\nMean error in bits: original 7.295, your answer 10.821.\nAt cp = 1.6532790039382048e-40, cn = 6.687638711001566e-248, t = 1.605813275350916e-74, s = 5.7194101161888495e119: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 8.526315578260056e-45, cn = 6.65548292760488e-166, t = -1.5871256854064747e-176, s = 4.687554586581255e145: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 2.6440444405368803e-270, cn = 5.638694876545981e-118, t = 1.0444434400352777e-290, s = -5.675228390748501e38: the correct value is 0.0, in exact arithmetic your answer gives 1.0."""
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.loop2]
+    error_after = 10.821
+    error_before = 7.295
+    improved = false
+    inputs_checked = 4352
+    message = """Verdict: NOT the same mathematical value as the original (or undefined where the original is defined); NOT more accurate (needs at least 1 bit less mean error).\nMean error in bits: original 7.295, your answer 10.821.\nAt cp = 1.6532790039382048e-40, cn = 6.687638711001566e-248, t = 1.605813275350916e-74, s = 5.7194101161888495e119: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 8.526315578260056e-45, cn = 6.65548292760488e-166, t = -1.5871256854064747e-176, s = 4.687554586581255e145: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 2.6440444405368803e-270, cn = 5.638694876545981e-118, t = 1.0444434400352777e-290, s = -5.675228390748501e38: the correct value is 0.0, in exact arithmetic your answer gives 1.0."""
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
     [F10.try1]
     error_after = 10.821
     error_before = 7.295
@@ -151,6 +217,28 @@ error_original = 7.295
 [F11]
 common_inputs = 1051
 error_original = 39.31
+
+    [F11.blind2]
+    error_after = -1.0
+    error_before = -1.0
+    improved = false
+    inputs_checked = 0
+    message = "The referee rejected your answer: operation not allowed: >."
+    ok = false
+    rejected = "operation not allowed: >"
+    same = false
+    strict = false
+
+    [F11.loop2]
+    error_after = 0.039
+    error_before = 39.31
+    improved = true
+    inputs_checked = 3299
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 39.31, your answer 0.039.\nAt a = 1.181118702796533e-121, b = -1.0902092669857081e82, eps = 5.2062489506056773e123: the correct value is 4.573499913769958e-144, in Float64 your answer gives 4.573499913769771e-144.\nAt a = -2.51641731767504e-19, b = 2.8233785718370505e89, eps = -3.9135267894725856e20: the correct value is -6.652096686939818e-23, in Float64 your answer gives -6.652096686939861e-23.\nAt a = 3.0507058468319112e-12, b = -2.538225175776079e186, eps = 3.861994811859157e13: the correct value is 2.624583071666584e-38, in Float64 your answer gives 2.6245830716665835e-38."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
 
     [F11.try1]
     error_after = -1.0
