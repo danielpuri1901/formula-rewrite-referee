@@ -1,0 +1,388 @@
+;; seed: 1
+
+(FPCore (N)
+  :name "F01"
+  :precision binary64
+  :pre (> N 0)
+  :spec (- (log (+ N 1)) (log N))
+  (if (<= (- (log (+ N 1.0)) (log N)) 5e-12)
+  (/ (/ (+ -0.5 N) N) N)
+  (- (log (/ N (+ 1.0 N))))))
+(FPCore (x)
+  :name "F02"
+  :precision binary64
+  :spec (- (exp x) 1)
+  (expm1 x))
+(FPCore (a b2 c)
+  :name "F03"
+  :precision binary64
+  :pre (and (>= (* b2 b2) (* a c)) (!= a 0))
+  :spec (/ (+ (neg b2) (sqrt (- (* b2 b2) (* a c)))) a)
+  (if (<= b2 -2e+161)
+  (/ (* -2.0 b2) a)
+  (if (<= b2 -2e-157)
+    (/ (- (sqrt (- (* b2 b2) (* c a))) b2) a)
+    (if (<= b2 2e-59)
+      (/ (* (sqrt (fabs a)) (sqrt (fabs c))) a)
+      (* -0.5 (/ c b2))))))
+(FPCore (a b c)
+  :name "F04"
+  :precision binary64
+  :pre (and (>= (* b b) (* 4 (* a c))) (!= a 0))
+  :spec (/ (+ (neg b) (sqrt (- (* b b) (* 4 (* a c))))) (* 2 a))
+  (if (<= b -5e+109)
+  (- (/ b a))
+  (if (<= b 1e-130)
+    (/ (- (sqrt (fma (* -4.0 c) a (* b b))) b) (+ a a))
+    (- (/ c b)))))
+(FPCore (a b c d)
+  :name "F05"
+  :precision binary64
+  :spec (-
+ (sqrt (+ (pow (+ a d) 2) (pow (- b c) 2)))
+ (sqrt (+ (pow (- a d) 2) (pow (+ b c) 2))))
+  :alt (let* ((sos (+ (+ (+ (* a a) (* b b)) (* c c)) (* d d)))
+       (det (- (* a d) (* b c))))
+  (/ (* 2 det) (sqrt sos)))
+  (if (<= (fmax b c) -5e-181)
+  (+ (fmax b c) (fmax b c))
+  (if (<= (fmax b c) 5e-295)
+    (- (- (fmax a d)) (fmax a d))
+    (if (<= (fmax b c) 4e-242)
+      (+ (fmin a d) (fmin a d))
+      (if (<= (fmax b c) 2e-187)
+        (+ (fmax b c) (fmax b c))
+        (if (<= (fmax b c) 2e+133)
+          (- (- (fmax a d)) (fmax a d))
+          (- (- (fmin b c)) (fmin b c))))))))
+(FPCore (x)
+  :name "F06"
+  :precision binary64
+  :pre (!= x 0)
+  :spec (sqrt (/ (- (exp (* 2 x)) 1) (- (exp x) 1)))
+  (sqrt (/ (expm1 (+ x x)) (expm1 x))))
+(FPCore (a b c)
+  :name "F07"
+  :precision binary64
+  :pre (and (>= (* b b) (* 4 (* a c))) (!= a 0))
+  :spec (/ (- (neg b) (sqrt (- (* b b) (* 4 (* a c))))) (* 2 a))
+  (if (<= b -1e-18)
+  (- (/ c b))
+  (if (<= b 1e-152)
+    (fma
+     -0.5
+     (/ b a)
+     (/ (* c (sqrt (fabs (/ 1.0 c)))) (sqrt (fabs a))))
+    (if (<= b 5e+67)
+      (/ (- (- b) (sqrt (fma (* -4.0 c) a (* b b)))) (+ a a))
+      (- (/ c b) (/ b a))))))
+(FPCore (x)
+  :name "F08"
+  :precision binary64
+  :pre (!= x 0)
+  :spec (/ (- x (sin x)) (- x (tan x)))
+  (if (<= (fabs x) 0.001)
+  (* (fma (fabs x) (* -0.025 (fabs x)) -0.5) (cos (fabs x)))
+  (/ (- (fabs x) (sin (fabs x))) (- (fabs x) (tan (fabs x))))))
+(FPCore (x)
+  :name "F09"
+  :precision binary64
+  :pre (!= x 0)
+  :spec (- (/ 1 x) (/ 1 (tan x)))
+  (*
+ (copysign 1.0 x)
+ (if (<= (fabs x) 0.00020791566600401355)
+   (/ (fabs x) 3.0)
+   (/ (- 1.0 (/ (fabs x) (tan (fabs x)))) (fabs x)))))
+(FPCore (cp cn t s)
+  :name "F10"
+  :precision binary64
+  :pre (and (< 0 cp) (< 0 cn))
+  :spec (/
+ (*
+  (pow (/ 1 (+ 1 (exp (neg s)))) cp)
+  (pow (- 1 (/ 1 (+ 1 (exp (neg s))))) cn))
+ (*
+  (pow (/ 1 (+ 1 (exp (neg t)))) cp)
+  (pow (- 1 (/ 1 (+ 1 (exp (neg t))))) cn)))
+  (if (<= s -1e+94)
+  (/ 0.0 (+ 0.0 (* cp (log (/ 0.0 (+ 0.0 (exp (- t))))))))
+  (if (<= s 2000.0)
+    (+ 1.0 (* cn (* s (- (* -0.125 s) 0.5))))
+    (/ 0.0 (pow 0.5 cp)))))
+(FPCore (a b eps)
+  :name "F11"
+  :precision binary64
+  :pre (!= eps 0)
+  :spec (/
+ (* eps (- (exp (* (+ a b) eps)) 1))
+ (* (- (exp (* a eps)) 1) (- (exp (* b eps)) 1)))
+  (if (<=
+     (/
+      (* eps (- (exp (* (+ (fmin a b) (fmax a b)) eps)) 1.0))
+      (*
+       (- (exp (* (fmin a b) eps)) 1.0)
+       (- (exp (* (fmax a b) eps)) 1.0)))
+     (- INFINITY))
+  (/
+   (+
+    1.0
+    (*
+     (fmin a b)
+     (-
+      (/ (* eps (exp (* (fmax a b) eps))) (expm1 (* (fmax a b) eps)))
+      (* 0.5 eps))))
+   (fmin a b))
+  (if (<=
+       (/
+        (* eps (- (exp (* (+ (fmin a b) (fmax a b)) eps)) 1.0))
+        (*
+         (- (exp (* (fmin a b) eps)) 1.0)
+         (- (exp (* (fmax a b) eps)) 1.0)))
+       4e+302)
+    (/
+     (* eps (expm1 (* eps (+ (fmin a b) (fmax a b)))))
+     (* (expm1 (* (fmin a b) eps)) (expm1 (* (fmax a b) eps))))
+    (/ (/ (+ (fmax a b) (fmin a b)) (fmin a b)) (fmax a b)))))
+(FPCore (x)
+  :name "F12"
+  :precision binary64
+  :pre (>= x 0)
+  :spec (- (pow (+ x 1) (/ 1 3)) (pow x (/ 1 3)))
+  (if (<= x 4e+16)
+  (/
+   1.0
+   (+
+    (sqrt (* (cbrt x) x))
+    (+ (cbrt (+ (fma x x x) (+ 1.0 x))) (cbrt (* (- x) (- -1.0 x))))))
+  (/
+   1.0
+   (* x (/ (fma (cbrt x) (cbrt (- x -2.0)) (/ (+ x x) (cbrt x))) x)))))
+(FPCore (x)
+  :name "F13"
+  :precision binary64
+  :pre (!= x 0)
+  :spec (/ (- 1 (cos x)) (* x x))
+  (if (<= (fabs x) 0.002)
+  (fma (fabs x) (* -0.041666666666666664 (fabs x)) 0.5)
+  (/ (- (/ 1.0 (fabs x)) (/ (cos (fabs x)) (fabs x))) (fabs x))))
+(FPCore (x eps)
+  :name "F14"
+  :precision binary64
+  :spec (- (sin (+ x eps)) (sin x))
+  (fma (cos x) (sin eps) (fma (cos eps) (sin x) (- (sin x)))))
+(FPCore (a b)
+  :name "F15"
+  :precision binary64
+  :spec (+
+ (+
+  (+
+   (* (- 1335/4 (* a a)) (* (* (* b b) (* b b)) (* b b)))
+   (*
+    (* a a)
+    (-
+     (- (* (* 11 (* a a)) (* b b)) (* 121 (* (* b b) (* b b))))
+     2)))
+  (* 11/2 (* (* (* b b) (* b b)) (* (* b b) (* b b)))))
+ (/ a (* 2 b)))
+  (if (<= a -2e+68)
+  (* (* (* 11.0 a) (* a b)) (* b (* a a)))
+  (if (<= a 5e-186)
+    (fma
+     0.5
+     (/ a b)
+     (*
+      (* (* b b) (* b b))
+      (* b (fma 333.75 b (* (* 5.5 (* b b)) b)))))
+    (+
+     (fma
+      a
+      (* (* 11.0 (* (* a a) (* b b))) a)
+      (* (* (* (* b b) (* b b)) (* b b)) (+ 333.75 (* (* b b) 5.5))))
+     (/ a (* 2.0 b))))))
+(FPCore (eps)
+  :name "F16"
+  :precision binary64
+  :pre (and (< -1 eps) (< eps 1))
+  :spec (log (/ (- 1 eps) (+ 1 eps)))
+  (- (* (* -0.6666666666666666 eps) (* eps eps)) (+ eps eps)))
+(FPCore (N)
+  :name "F17"
+  :precision binary64
+  :pre (> N 0)
+  :spec (- (- (* (+ N 1) (log (+ N 1))) (* N (log N))) 1)
+  (if (<= N 0.1)
+  (fma (log (+ 1.0 N)) (+ 1.0 N) (- -1.0 (* (log N) N)))
+  (+ (log N) (/ 0.5 N))))
+(FPCore (x)
+  :name "F18"
+  :precision binary64
+  :pre (!= x 0)
+  :spec (/ (exp x) (- (exp x) 1))
+  (/ (exp x) (expm1 x)))
+(FPCore (x)
+  :name "F19"
+  :precision binary64
+  :pre (!= x 0)
+  :spec (- (/ 1 (+ x 1)) (/ 1 x))
+  (/ -1.0 (fma x x x)))
+(FPCore (a b2 c)
+  :name "F20"
+  :precision binary64
+  :pre (and (>= (* b2 b2) (* a c)) (!= a 0))
+  :spec (/ (- (neg b2) (sqrt (- (* b2 b2) (* a c)))) a)
+  (if (<= b2 -5e-18)
+  (/ (* -0.5 c) b2)
+  (if (<= b2 1e-152)
+    (/ (/ c (sqrt (fabs c))) (sqrt (fabs a)))
+    (if (<= b2 2e+50)
+      (/ (- (- b2) (sqrt (- (* b2 b2) (* a c)))) a)
+      (/ (* -2.0 b2) a)))))
+(FPCore (x eps)
+  :name "F21"
+  :precision binary64
+  :spec (- (tan (+ x eps)) (tan x))
+  (/
+ (sin eps)
+ (* (cos x) (fma (- (sin eps)) (sin x) (* (cos x) (cos eps))))))
+(FPCore (x eps)
+  :name "F22"
+  :precision binary64
+  :spec (- (cos (+ x eps)) (cos x))
+  (if (<= x -5e-37)
+  (- (fma (cos eps) (cos x) (- (cos x))) (* (sin eps) (sin x)))
+  (if (<= x 1e-22)
+    (*
+     (sin (* 0.5 (+ (+ eps x) x)))
+     (* (sin (* 0.5 (- eps 0.0))) -2.0))
+    (fma (- (sin eps)) (sin x) (- (* (cos eps) (cos x)) (cos x))))))
+(FPCore (a x)
+  :name "F23"
+  :precision binary64
+  :spec (- (exp (* a x)) 1)
+  (expm1 (* a x)))
+(FPCore (re im)
+  :name "F24"
+  :precision binary64
+  :spec (* (* 1/2 (sin re)) (- (exp (neg im)) (exp im)))
+  (- (* (sinh im) (sin re))))
+(FPCore (a b)
+  :name "F25"
+  :precision binary64
+  :spec (+
+ (+
+  (+
+   (* 1335/4 (* (* (* b b) (* b b)) (* b b)))
+   (*
+    (* a a)
+    (-
+     (-
+      (-
+       (* (* 11 (* a a)) (* b b))
+       (* (* (* b b) (* b b)) (* b b)))
+      (* 121 (* (* b b) (* b b))))
+     2)))
+  (* 11/2 (* (* (* b b) (* b b)) (* (* b b) (* b b)))))
+ (/ a (* 2 b)))
+  (if (<=
+     (+
+      (+
+       (+
+        (* 333.75 (* (* (* b b) (* b b)) (* b b)))
+        (*
+         (* a a)
+         (-
+          (-
+           (-
+            (* (* 11.0 (* a a)) (* b b))
+            (* (* (* b b) (* b b)) (* b b)))
+           (* 121.0 (* (* b b) (* b b))))
+          2.0)))
+       (* 5.5 (* (* (* b b) (* b b)) (* (* b b) (* b b)))))
+      (/ a (* 2.0 b)))
+     INFINITY)
+  (+
+   (+
+    (+
+     (* 333.75 (* (* (* b b) (* b b)) (* b b)))
+     (*
+      (* a a)
+      (-
+       (-
+        (-
+         (* (* 11.0 (* a a)) (* b b))
+         (* (* (* b b) (* b b)) (* b b)))
+        (* 121.0 (* (* b b) (* b b))))
+       2.0)))
+    (* 5.5 (* b (* (* (* b b) b) (* (* b b) (* b b))))))
+   (/ a (* 2.0 b)))
+  (fma b (* (* (* b b) b) (* 333.75 (* b b))) (/ a (+ b b)))))
+(FPCore (x)
+  :name "F26"
+  :precision binary64
+  :pre (>= x 0)
+  :spec (- (/ 1 (sqrt x)) (/ 1 (sqrt (+ x 1))))
+  (if (<= (- (/ 1.0 (sqrt x)) (/ 1.0 (sqrt (+ x 1.0)))) 0.0)
+  (* 0.5 (pow x -1.5))
+  (/
+   (- (+ x 1.0) x)
+   (+ (sqrt (* x (fma x x x))) (sqrt (* (+ x 1.0) (fma x x x)))))))
+(FPCore (x)
+  :name "F27"
+  :precision binary64
+  :pre (and (< -1 x) (< x 1))
+  :spec (/ (log (- 1 x)) (log (+ 1 x)))
+  (/ (log1p (- x)) (log1p x)))
+(FPCore (a b)
+  :name "F28"
+  :precision binary64
+  :spec (+
+ (+
+  (+
+   (* 1335/4 (pow b 6))
+   (*
+    (pow a 2)
+    (-
+     (-
+      (- (* (* 11 (pow a 2)) (pow b 2)) (pow b 6))
+      (* 121 (pow b 4)))
+     2)))
+  (* 11/2 (pow b 8)))
+ (/ a (* 2 b)))
+  (if (<=
+     (+
+      (+
+       (+
+        (* 333.75 (pow b 6.0))
+        (*
+         (pow a 2.0)
+         (-
+          (-
+           (- (* (* 11.0 (pow a 2.0)) (pow b 2.0)) (pow b 6.0))
+           (* 121.0 (pow b 4.0)))
+          2.0)))
+       (* 5.5 (pow b 8.0)))
+      (/ a (* 2.0 b)))
+     INFINITY)
+  (fma
+   5.5
+   (pow b 8.0)
+   (fma
+    (* (- -2.0 (* -11.0 (* (* a a) (* b b)))) a)
+    a
+    (fma (* (* (* (* b b) b) b) b) (* b 333.75) (/ a (+ b b)))))
+  (+ (* (* (* b (* b b)) (* b (* b b))) 333.75) (/ a (+ b b)))))
+(FPCore (x)
+  :name "F29"
+  :precision binary64
+  :pre (!= x 0)
+  :spec (/ (- 1 (cos x)) (sin x))
+  (tan (* 0.5 x)))
+(FPCore (x)
+  :name "F30"
+  :precision binary64
+  :pre (>= x 0)
+  :spec (- (sqrt (+ x 1)) (sqrt x))
+  (if (<= (- (sqrt (+ x 1.0)) (sqrt x)) 1e-6)
+  (/ (- 0.5 (/ 0.125 x)) (sqrt x))
+  (- (sqrt (+ x 1.0)) (sqrt x))))
