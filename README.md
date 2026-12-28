@@ -62,6 +62,21 @@ So feedback counts as useful only if the loop also beats blind retry.
 Blind retry gets the same number of extra tries without feedback, and the same referee picks the try.
 With 30 formulas, a difference of a few formulas means little.
 
+## Second plan (28 December 2026, before the first new call)
+
+The first run below used Haiku once. We saw its results before we wrote this plan.
+We had made no call to Opus.
+
+- Six runs: `claude-opus-5-6` three times and Haiku three times. The finished run is Haiku run 1.
+- The number, the baselines and the failure rule are the same as above, and they apply to each run.
+- The loop is useful for a model only if it beats blind retry in at least two of that model's three runs.
+- The referee, the thresholds, the formulas and the feedback inputs do not change.
+- Each run has its own folder in `runs/`. Each run may repeat at most 10 calls for missing lines.
+- One new fresh judgement covers all six runs and Herbie, after the last answer is committed. It uses new inputs.
+- If a model fixes nearly all formulas with one try, the count has no room to show a difference. We will say so.
+- We also report the mean error after the rewrite, over the 30 formulas. A rewrite that does not pass counts with the error of the original. A second column takes every answer as given.
+- Added after the first result, and not part of the number: for each formula where Herbie changed the meaning, the largest gap in ULP.
+
 ## All results
 
 <!-- results -->
