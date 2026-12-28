@@ -1,0 +1,36 @@
+name: referee
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      fresh:
+        description: "Final judgement on fresh inputs"
+        type: boolean
+        default: false
+concurrency:
+  group: referee-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  referee:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: julia --version
+      - run: julia selfcheck.jl
+      - name: Select formulas
+        run: test -f formulas.toml || julia select.jl
+      - name: Judge on feedback inputs
+        if: ${{ !inputs.fresh && hashFiles('answers/*.txt') != '' }}
+        run: julia judge.jl feedback
+      - name: Judge on fresh inputs
+        if: ${{ inputs.fresh }}
+        run: julia judge.jl fresh "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: referee
+          path: |
+            formulas.toml
+            results/

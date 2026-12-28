@@ -1,0 +1,4 @@
+Source: https://github.com/FPBench/FPBench (benchmarks/*.fpcore)
+Version: commit 408c85c030990e6bf08b7b9f5abeb6b23ac452e7
+License: MIT, see LICENSE.txt
+Files are unchanged.
