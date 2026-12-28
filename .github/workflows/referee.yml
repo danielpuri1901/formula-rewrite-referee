@@ -36,7 +36,7 @@ jobs:
           printf 'F01: log1p(1 / N)\nF02: expm1(x)\nF30: nonsense(x)\n' > answers/try1.txt
           julia judge.jl feedback
           julia judge.jl fresh "$GITHUB_SHA"
-          julia report.jl | head -12
+          julia report.jl
           cat results/feedback.toml | head -60
       - name: Judge on feedback inputs
         if: ${{ !inputs.fresh && hashFiles('answers/*.txt') != '' }}

@@ -179,7 +179,7 @@ function inputs(original::Formula, d::Domain, seed; n=1000)
             s === nothing || push!(out, s)
         end
     end
-    out
+    unique(s -> s.point, out) # a special value counts once
 end
 
 # Extra points next to every branch limit and every constant of a rewrite. Used for "means the same" only.
@@ -235,13 +235,13 @@ function judge(original::Formula, d::Domain, text::AbstractString, common, seed)
         strict &= h !== nothing && isfinite(h) && abs(h - s.high) <= ldexp(abs(s.high), -100)
         if !close
             same = false
-            length(wrong) < 3 && push!(wrong, (s.point, s.ref, h === nothing ? NaN : Float64(h), :math))
+            length(wrong) < 3 && all(w -> w[1] !== s.point, wrong) && push!(wrong, (s.point, s.ref, h === nothing ? NaN : Float64(h), :math))
         end
     end
     worst = wrong
     for i in sortperm(errors, rev=true)
         length(worst) >= 3 && break
-        errors[i] >= 1 && push!(worst, (common[i].point, common[i].ref, run64(g.f, common[i].point), :float))
+        errors[i] >= 1 && all(w -> w[1] !== common[i].point, worst) && push!(worst, (common[i].point, common[i].ref, run64(g.f, common[i].point), :float))
     end
     improved = before - after >= 1
     (; rejected="", improved, same, strict=same && strict, ok=improved && same, before, after,
