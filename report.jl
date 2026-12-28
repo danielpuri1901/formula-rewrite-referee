@@ -30,6 +30,7 @@ function summarize()
                 t = choice(id, tries)
                 t !== nothing && passed_feedback(id, t) && !verdict(id, tries, "ok")
             end,
+            "more_accurate_but_meaning_changed" => count(id -> verdict(id, tries, "improved") && !verdict(id, tries, "same"), ids),
             "rejected_answers" => rejected)
     end
     loop, blind = Set(arms[2]["fixed"]), Set(arms[3]["fixed"])
@@ -51,9 +52,9 @@ function draw()
     s = TOML.parsefile(joinpath(ROOT, "results", "summary.toml"))
     n, arms = s["formulas"], s["arm"]
     open(joinpath(ROOT, "results", "table.md"), "w") do io
-        println(io, "| Arm | More accurate and same meaning | Also equal to 2^-100 | Passed feedback inputs, failed fresh |\n|---|---|---|---|")
+        println(io, "| Arm | More accurate and same meaning | Also equal to 2^-100 | More accurate, meaning changed | Passed feedback inputs, failed fresh |\n|---|---|---|---|---|")
         for a in arms
-            println(io, "| $(a["name"]) | $(a["ok"]) of $n | $(a["strict"]) of $n | $(a["passed_feedback_failed_fresh"]) |")
+            println(io, "| $(a["name"]) | $(a["ok"]) of $n | $(a["strict"]) of $n | $(a["more_accurate_but_meaning_changed"]) | $(a["passed_feedback_failed_fresh"]) |")
         end
         p = s["loop_against_blind_retry"]
         println(io, "\n| Loop against blind retry | Formulas |\n|---|---|\n| Only the loop fixed it | $(p["only_loop"]) |\n| Only blind retry fixed it | $(p["only_blind_retry"]) |\n| Both | $(p["both"]) |\n| Neither | $(p["neither"]) |")
