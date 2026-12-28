@@ -1,0 +1,455 @@
+[F01]
+common_inputs = 1008
+error_original = 26.421
+
+    [F01.try1]
+    error_after = 0.014
+    error_before = 26.421
+    improved = true
+    inputs_checked = 1018
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.421, your answer 0.014.\nAt N = 7.383957976334009e-12: the correct value is 25.631711309930612, in Float64 your answer gives 25.63171130993061.\nAt N = 3.361412719146998e12: the correct value is 2.974939656483522e-13, in Float64 your answer gives 2.9749396564835225e-13.\nAt N = 2.2988720866370753e-7: the correct value is 15.285677275308704, in Float64 your answer gives 15.285677275308705."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F02]
+common_inputs = 1016
+error_original = 33.715
+
+    [F02.try1]
+    error_after = 0.0
+    error_before = 33.715
+    improved = true
+    inputs_checked = 1016
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 33.715, your answer 0.0."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F03]
+common_inputs = 1059
+error_original = 26.51
+
+    [F03.try1]
+    error_after = -1.0
+    error_before = -1.0
+    improved = false
+    inputs_checked = 0
+    message = "The referee rejected your answer: operation not allowed: <."
+    ok = false
+    rejected = "operation not allowed: <"
+    same = false
+    strict = false
+
+[F04]
+common_inputs = 1043
+error_original = 26.856
+
+    [F04.try1]
+    error_after = -1.0
+    error_before = -1.0
+    improved = false
+    inputs_checked = 0
+    message = "The referee rejected your answer: operation not allowed: <."
+    ok = false
+    rejected = "operation not allowed: <"
+    same = false
+    strict = false
+
+[F05]
+common_inputs = 1098
+error_original = 51.702
+
+    [F05.try1]
+    error_after = 0.117
+    error_before = 51.702
+    improved = true
+    inputs_checked = 4487
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 51.702, your answer 0.117.\nAt a = -3.1356003969033765e305, b = 6.371040546134494e-86, c = 1.2499381383311833e-18, d = 1.2143256005935113e70: the correct value is -2.4286512011870226e70, in Float64 your answer gives -2.4286512011870223e70.\nAt a = -7.393562860680873e99, b = -1.809744420228951e-230, c = -2.436358973942866e160, d = -6.4237637302254855e134: the correct value is 3.8988097771751226e74, in Float64 your answer gives 3.898809777175123e74.\nAt a = -6.832613567128384e-52, b = -1.5536745398881997e12, c = 2.940564015407512e-106, d = -1.550301862446613e-23: the correct value is 1.3635563004410639e-86, in Float64 your answer gives 1.363556300441064e-86."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F06]
+common_inputs = 1014
+error_original = 34.538
+
+    [F06.try1]
+    error_after = 0.004
+    error_before = 34.538
+    improved = true
+    inputs_checked = 1042
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 34.538, your answer 0.004.\nAt x = 32.048543576042725: the correct value is 9.104431108943079e6, in Float64 your answer gives 9.104431108943077e6.\nAt x = 2.2027771501443534e-11: the correct value is 1.4142135623808831, in Float64 your answer gives 1.414213562380883.\nAt x = 5.146316717361622e-6: the correct value is 1.4142153818743308, in Float64 your answer gives 1.414215381874331."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F07]
+common_inputs = 1043
+error_original = 26.25
+
+    [F07.try1]
+    error_after = 0.147
+    error_before = 26.25
+    improved = true
+    inputs_checked = 6580
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.25, your answer 0.147.\nAt a = 2.1110997435473317e242, b = -1.7799354862461609e-159, c = -9.23058240812943e-229: the correct value is -6.612416112510056e-236, in Float64 your answer gives -6.612416112510055e-236.\nAt a = 1.3873538692234313e-108, b = -2.981543393334446e-240, c = -4.2278631864723806e14: the correct value is -1.7456888487227524e61, in Float64 your answer gives -1.7456888487227518e61.\nAt a = 2.0838725538457704e-70, b = 5.797740434534811e-287, c = -1.2820192260202578e230: the correct value is -7.843532343542655e149, in Float64 your answer gives -7.8435323435426535e149."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F08]
+common_inputs = 1016
+error_original = 25.881
+
+    [F08.try1]
+    error_after = 0.019
+    error_before = 25.881
+    improved = true
+    inputs_checked = 1288
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 25.881, your answer 0.019.\nAt x = 3.861994811859157e13: the correct value is 0.9999999999999628, in Float64 your answer gives 0.9999999999999626.\nAt x = 0.012707722532243452: the correct value is -0.4999636658537732, in Float64 your answer gives -0.4999636658537733.\nAt x = 7.30179160817245e9: the correct value is 0.9999999999508715, in Float64 your answer gives 0.9999999999508714."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F09]
+common_inputs = 1016
+error_original = 26.02
+
+    [F09.try1]
+    error_after = 0.148
+    error_before = 26.02
+    improved = true
+    inputs_checked = 1176
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.02, your answer 0.148.\nAt x = 3.9396757883640875e-8: the correct value is 1.3132252627880292e-8, in Float64 your answer gives 1.3132252627880295e-8.\nAt x = -5.622978368017308e10: the correct value is 0.413980233073316, in Float64 your answer gives 0.41398023307331605.\nAt x = 1.637873888714089e115: the correct value is 0.2320346464246773, in Float64 your answer gives 0.23203464642467733."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F10]
+common_inputs = 1054
+error_original = 7.295
+
+    [F10.try1]
+    error_after = 10.821
+    error_before = 7.295
+    improved = false
+    inputs_checked = 2078
+    message = """Verdict: NOT the same mathematical value as the original (or undefined where the original is defined); NOT more accurate (needs at least 1 bit less mean error).\nMean error in bits: original 7.295, your answer 10.821.\nAt cp = 1.6532790039382048e-40, cn = 6.687638711001566e-248, t = 1.605813275350916e-74, s = 5.7194101161888495e119: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 8.526315578260056e-45, cn = 6.65548292760488e-166, t = -1.5871256854064747e-176, s = 4.687554586581255e145: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 2.6440444405368803e-270, cn = 5.638694876545981e-118, t = 1.0444434400352777e-290, s = -5.675228390748501e38: the correct value is 0.0, in exact arithmetic your answer gives 1.0."""
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+[F11]
+common_inputs = 1051
+error_original = 39.31
+
+    [F11.try1]
+    error_after = -1.0
+    error_before = -1.0
+    improved = false
+    inputs_checked = 0
+    message = "The referee rejected your answer: operation not allowed: <."
+    ok = false
+    rejected = "operation not allowed: <"
+    same = false
+    strict = false
+
+[F12]
+common_inputs = 1010
+error_original = 26.344
+
+    [F12.try1]
+    error_after = 0.363
+    error_before = 26.344
+    improved = true
+    inputs_checked = 1017
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.344, your answer 0.363.\nAt x = 8.710023479722792e160: the correct value is 1.6964166570079519e-108, in Float64 your answer gives 1.6964166570079524e-108.\nAt x = 3.1410018613831405e-12: the correct value is 0.9998535499936606, in Float64 your answer gives 0.9998535499936609.\nAt x = 6.28144227948708e-5: the correct value is 0.9602694740126791, in Float64 your answer gives 0.9602694740126795."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F13]
+common_inputs = 1016
+error_original = 26.436
+
+    [F13.try1]
+    error_after = 0.168
+    error_before = 26.436
+    improved = true
+    inputs_checked = 1064
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.436, your answer 0.168.\nAt x = -7.393562860680873e99: the correct value is 3.6558067513582054e-200, in Float64 your answer gives 3.6558067513582065e-200.\nAt x = -2.549223934755618e132: the correct value is 7.674817762302372e-266, in Float64 your answer gives 7.67481776230237e-266.\nAt x = -1.5007880747659299e66: the correct value is 2.595763499455951e-133, in Float64 your answer gives 2.5957634994559516e-133."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F14]
+common_inputs = 1058
+error_original = 33.819
+
+    [F14.try1]
+    error_after = 0.308
+    error_before = 33.819
+    improved = true
+    inputs_checked = 1586
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 33.819, your answer 0.308.\nAt x = -2.703263366642993e251, eps = -2.2699843057692545e11: the correct value is 0.003834600949380001, in Float64 your answer gives 0.00383460094937995.\nAt x = 4.60146376440119e105, eps = 5.554932959298281e249: the correct value is -0.01372413490545136, in Float64 your answer gives -0.013724134905451296.\nAt x = 5.13231904285106e151, eps = 3.3637139563590116e69: the correct value is 0.013092833500931197, in Float64 your answer gives 0.013092833500931177."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F15]
+common_inputs = 1054
+error_original = 28.068
+
+    [F15.try1]
+    error_after = 2.397
+    error_before = 28.068
+    improved = true
+    inputs_checked = 1942
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 28.068, your answer 2.397.\nAt a = -3.1356003969033765e305, b = 6.371040546134494e-86: the correct value is Inf, in Float64 your answer gives NaN.\nAt a = -4.513605891503317e281, b = 6.276763566302576e-83: the correct value is Inf, in Float64 your answer gives NaN.\nAt a = -1.0544170475604373e304, b = 8.828658999624804e-146: the correct value is Inf, in Float64 your answer gives NaN."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F16]
+common_inputs = 1010
+error_original = 50.927
+
+    [F16.try1]
+    error_after = 0.009
+    error_before = 50.927
+    improved = true
+    inputs_checked = 1010
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 50.927, your answer 0.009.\nAt eps = -0.04360310073580312: the correct value is 0.08726153096205364, in Float64 your answer gives 0.08726153096205362.\nAt eps = 0.010732290285214306: the correct value is -0.021465404738885276, in Float64 your answer gives -0.021465404738885273.\nAt eps = -5.727463472967601e-10: the correct value is 1.1454926945935202e-9, in Float64 your answer gives 1.14549269459352e-9."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F17]
+common_inputs = 1008
+error_original = 26.383
+
+    [F17.try1]
+    error_after = 0.017
+    error_before = 26.383
+    improved = true
+    inputs_checked = 1018
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.383, your answer 0.017.\nAt N = 0.501361174386681: the correct value is -0.04373457835438794, in Float64 your answer gives -0.043734578354387876.\nAt N = 0.5: the correct value is -0.04522874755778077, in Float64 your answer gives -0.045228747557780835.\nAt N = 5.464501729204543e11: the correct value is 27.026708965513283, in Float64 your answer gives 27.02670896551328."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F18]
+common_inputs = 1014
+error_original = 34.612
+
+    [F18.try1]
+    error_after = 0.011
+    error_before = 34.612
+    improved = true
+    inputs_checked = 1037
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 34.612, your answer 0.011.\nAt x = -4.775929762726238e-12: the correct value is -2.0938331375853052e11, in Float64 your answer gives -2.093833137585305e11.\nAt x = -3.90988462551605: the correct value is -0.020452743885894045, in Float64 your answer gives -0.020452743885894048.\nAt x = 32.048543576042725: the correct value is 1.000000000000012, in Float64 your answer gives 1.0000000000000122."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F19]
+common_inputs = 1015
+error_original = 12.574
+
+    [F19.try1]
+    error_after = 0.057
+    error_before = 12.574
+    improved = true
+    inputs_checked = 1028
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 12.574, your answer 0.057.\nAt x = 1.0096188848652654e99: the correct value is -9.810362815512683e-199, in Float64 your answer gives -9.810362815512681e-199.\nAt x = -7.393562860680873e99: the correct value is -1.8293317021772846e-200, in Float64 your answer gives -1.829331702177285e-200.\nAt x = 3.622433968483942e125: the correct value is -7.620773336041559e-252, in Float64 your answer gives -7.62077333604156e-252."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F20]
+common_inputs = 1059
+error_original = 25.969
+
+    [F20.try1]
+    error_after = 0.211
+    error_before = 25.969
+    improved = true
+    inputs_checked = 5522
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 25.969, your answer 0.211.\nAt a = -1.7976931348623157e308, b2 = -1.7976931348623157e308, c = -1.7976931348623157e308: the correct value is -1.0, in Float64 your answer gives -0.9999999850988389.\nAt a = 1.7976931348623157e308, b2 = 1.7976931348623157e308, c = 1.7976931348623157e308: the correct value is -1.0, in Float64 your answer gives -1.0000000149011612.\nAt a = 2.1110997435473317e242, b2 = -1.7799354862461609e-159, c = -9.23058240812943e-229: the correct value is -6.612416112510056e-236, in Float64 your answer gives -6.612416112510055e-236."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F21]
+common_inputs = 1058
+error_original = 33.783
+
+    [F21.try1]
+    error_after = 0.394
+    error_before = 33.783
+    improved = true
+    inputs_checked = 1482
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 33.783, your answer 0.394.\nAt x = -4.615925065058795e86, eps = -3.80728983176096e20: the correct value is 96.14195485725601, in Float64 your answer gives 96.14195485725578.\nAt x = 2.7076286530696674e190, eps = -9.342130733675692e104: the correct value is -29.605335222259978, in Float64 your answer gives -29.605335222259942.\nAt x = -2.152456554856952e107, eps = 6.974878169579912e266: the correct value is -15.298314960054645, in Float64 your answer gives -15.298314960054629."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F22]
+common_inputs = 1058
+error_original = 35.503
+
+    [F22.try1]
+    error_after = 0.527
+    error_before = 35.503
+    improved = true
+    inputs_checked = 1396
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 35.503, your answer 0.527.\nAt x = 1.7976931348623157e308, eps = 1.7976931348623157e308: the correct value is 1.9999384474359, in Float64 your answer gives NaN.\nAt x = -1.7976931348623157e308, eps = -1.7976931348623157e308: the correct value is 1.9999384474359, in Float64 your answer gives NaN.\nAt x = -1.7976931348623155e308, eps = -1.7976931348623155e308: the correct value is -1.093753849610274, in Float64 your answer gives NaN."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F23]
+common_inputs = 1048
+error_original = 24.902
+
+    [F23.try1]
+    error_after = 0.011
+    error_before = 24.902
+    improved = true
+    inputs_checked = 1278
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 24.902, your answer 0.011.\nAt a = -2.774486470216032e204, x = 2.2282213221502534e-214: the correct value is -6.182169909041794e-10, in Float64 your answer gives -6.182169909041795e-10.\nAt a = 1.0381672005617897e45, x = 7.805422143693128e-63: the correct value is 8.103333256120898e-18, in Float64 your answer gives 8.103333256120897e-18.\nAt a = -3.3269054488805875e-40, x = 1.5712266833857232e36: the correct value is -0.0005225956607325815, in Float64 your answer gives -0.0005225956607325814."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F24]
+common_inputs = 1048
+error_original = 36.203
+
+    [F24.try1]
+    error_after = 0.115
+    error_before = 36.203
+    improved = true
+    inputs_checked = 1500
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 36.203, your answer 0.115.\nAt re = 2.4922277119858527e294, im = 1.2222019207988469e-179: the correct value is 4.231209830774184e-180, in Float64 your answer gives 4.231209830774183e-180.\nAt re = -1.2249832051079916e40, im = -1.9228218630677785e-120: the correct value is -1.5003397240780514e-120, in Float64 your answer gives -1.5003397240780516e-120.\nAt re = -1.5601447188876723e204, im = 9.622752357108431e-77: the correct value is 4.836937989466585e-77, in Float64 your answer gives 4.836937989466584e-77."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F25]
+common_inputs = 1054
+error_original = 24.296
+
+    [F25.try1]
+    error_after = 0.054
+    error_before = 24.296
+    improved = true
+    inputs_checked = 2316
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 24.296, your answer 0.054.\nAt a = 3.3901147453689646e-12, b = 1.79514478464795e7: the correct value is 5.931418166024128e58, in Float64 your answer gives 5.93141816602413e58.\nAt a = 6.086583377286946e150, b = 1.1282772685240734e-150: the correct value is 1.9147067850590235e304, in Float64 your answer gives 1.914706785059023e304.\nAt a = 3.4521730621208553e-206, b = -2.811726019418673e13: the correct value is 2.1485560519344816e108, in Float64 your answer gives 2.148556051934482e108."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = false
+
+[F26]
+common_inputs = 1008
+error_original = 17.631
+
+    [F26.try1]
+    error_after = 0.396
+    error_before = 17.631
+    improved = true
+    inputs_checked = 1015
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 17.631, your answer 0.396.\nAt x = 2.3439179997648323e101: the correct value is 4.406120631101709e-153, in Float64 your answer gives 4.4061206311017106e-153.\nAt x = 3.087860867034868e182: the correct value is 9.214747066494636e-275, in Float64 your answer gives 9.214747066494632e-275.\nAt x = 3.5854502281602523: the correct value is 0.061123037257308346, in Float64 your answer gives 0.061123037257308326."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F27]
+common_inputs = 1008
+error_original = 50.623
+
+    [F27.try1]
+    error_after = 0.018
+    error_before = 50.623
+    improved = true
+    inputs_checked = 1008
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 50.623, your answer 0.018.\nAt x = -7.422862518622803e-11: the correct value is -0.9999999999257714, in Float64 your answer gives -0.9999999999257716.\nAt x = 0.400793838360727: the correct value is -1.5195553236219934, in Float64 your answer gives -1.5195553236219936.\nAt x = -1.75129175716027e-13: the correct value is -0.9999999999998249, in Float64 your answer gives -0.999999999999825."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F28]
+common_inputs = 1054
+error_original = 24.263
+
+    [F28.try1]
+    error_after = 17.686
+    error_before = 24.263
+    improved = true
+    inputs_checked = 1652
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 24.263, your answer 17.686.\nAt a = -3.1356003969033765e305, b = 6.371040546134494e-86: the correct value is Inf, in Float64 your answer gives NaN.\nAt a = -2.577278454665115e290, b = 1.637873888714089e115: the correct value is Inf, in Float64 your answer gives NaN.\nAt a = -2.538225175776079e186, b = 3.861994811859157e13: the correct value is Inf, in Float64 your answer gives NaN."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F29]
+common_inputs = 1016
+error_original = 26.168
+
+    [F29.try1]
+    error_after = 0.026
+    error_before = 26.168
+    improved = true
+    inputs_checked = 1030
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.168, your answer 0.026.\nAt x = 1.2143256005935113e70: the correct value is -0.7406421963028085, in Float64 your answer gives -0.7406421963028084.\nAt x = 1.9728599683970382e144: the correct value is -0.7594419231146338, in Float64 your answer gives -0.7594419231146337.\nAt x = -2.577278454665115e290: the correct value is 0.8252093816962206, in Float64 your answer gives 0.8252093816962205."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[F30]
+common_inputs = 1010
+error_original = 26.349
+
+    [F30.try1]
+    error_after = 0.177
+    error_before = 26.349
+    improved = true
+    inputs_checked = 1017
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.349, your answer 0.177.\nAt x = 1.9497467365485416e-11: the correct value is 0.9999955844160893, in Float64 your answer gives 0.9999955844160895.\nAt x = 3.5854502281602523: the correct value is 0.24783792685215766, in Float64 your answer gives 0.2478379268521576.\nAt x = 3.673119039817343e-12: the correct value is 0.9999980834635406, in Float64 your answer gives 0.9999980834635408."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
+[meta]
+commit = ""
+julia = "1.13.4"
+mode = "feedback"
+seed = "2"
