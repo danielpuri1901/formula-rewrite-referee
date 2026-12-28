@@ -62,4 +62,4 @@ jobs:
           name: herbie
           path: |
             results/herbie-*
-            answers/herbie.txt
+            runs/herbie/answers/herbie.txt

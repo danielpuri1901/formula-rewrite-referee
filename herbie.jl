@@ -1,5 +1,5 @@
 # julia herbie.jl write           formulas.toml -> results/herbie-in.fpcore
-# julia herbie.jl read            results/herbie-out.fpcore -> answers/herbie.txt
+# julia herbie.jl read            results/herbie-out.fpcore -> runs/herbie/answers/herbie.txt
 # julia herbie.jl smoke-write     two known formulas that are not among the arms' answers, to test the install
 # julia herbie.jl smoke-check     Herbie's rewrites of those two must pass the referee
 include(joinpath(@__DIR__, "src", "common.jl"))
@@ -16,7 +16,7 @@ end
 
 function main(mode)
     mkpath(joinpath(ROOT, "results"))
-    mkpath(joinpath(ROOT, "answers"))
+    mkpath(joinpath(ROOT, "runs", "herbie", "answers"))
     if mode == "smoke-write"
         write(joinpath(ROOT, "results", "smoke-in.fpcore"),
               "(FPCore (x) :name \"S1\" :pre (<= 0 x 1e300) (- (sqrt (+ x 1)) (sqrt x)))\n" *
@@ -42,7 +42,7 @@ function main(mode)
     else
         text = read(joinpath(ROOT, "results", "herbie-out.fpcore"), String)
         status = Dict{String,String}(e["id"] => "no output" for e in formulas())
-        open(joinpath(ROOT, "answers", "herbie.txt"), "w") do io
+        open(joinpath(ROOT, "runs", "herbie", "answers", "herbie.txt"), "w") do io
             for core in sexps(text)
                 k = findfirst(==(":name"), core)
                 id = String(strip(core[k+1], '"'))

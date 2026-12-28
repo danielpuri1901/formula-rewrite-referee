@@ -13,9 +13,9 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  referee:
+  checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: julia --version
@@ -28,28 +28,61 @@ jobs:
             if julia /tmp/weak/selfcheck.jl > /tmp/weak.log 2>&1; then echo "not caught: $change"; exit 1; fi
             grep -E 'Test Failed|Test Summary|^referee' /tmp/weak.log | head
           done
-      - name: Select formulas
-        run: test -f formulas.toml || julia select.jl
       - name: Pipeline smoke test with planted answers, in a copy
         run: |
-          cp -r . /tmp/smoke && cd /tmp/smoke && rm -rf answers && mkdir answers
-          printf 'F01: log1p(1 / N)\nF02: expm1(x)\nF30: nonsense(x)\n' > answers/try1.txt
-          julia judge.jl feedback
-          julia judge.jl fresh 0000000000000001  # a fixed dummy seed: the real one is used once
+          cp -r . /tmp/smoke && cd /tmp/smoke && rm -rf runs results/fresh && mkdir -p runs/opus-1/answers runs/herbie/answers
+          printf 'F01: log1p(1 / N)\nF02: expm1(x)\nF30: nonsense(x)\n' > runs/opus-1/answers/try1.txt
+          for i in $(seq -w 1 30); do echo "F$i: 0"; done > runs/herbie/answers/herbie.txt
+          sed -i 's/^F02: .*/F02: x + x * x \/ 2/' runs/herbie/answers/herbie.txt
+          dummy=0000000000000001  # a fixed dummy seed: the real one is used once
+          for run in opus-1 herbie; do julia judge.jl feedback $run; julia judge.jl fresh $run $dummy; done
+          julia herbie_gap.jl $dummy
           julia report.jl
-          cat results/summary.toml
-          cat results/feedback.toml | head -60
+  judge:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [haiku-1, haiku-2, haiku-3, opus-1, opus-2, opus-3, herbie]
+    steps:
+      - uses: actions/checkout@v4
       - name: Judge on feedback inputs
-        if: ${{ !inputs.fresh && hashFiles('answers/*.txt') != '' }}
-        run: julia judge.jl feedback
+        if: ${{ !inputs.fresh }}
+        run: |
+          mkdir -p out
+          if [ -d runs/${{ matrix.run }}/answers ]; then
+            julia judge.jl feedback ${{ matrix.run }}
+            cp --parents runs/${{ matrix.run }}/feedback.toml out/
+          fi
       - name: Judge on fresh inputs
         if: ${{ inputs.fresh }}
         run: |
-          julia judge.jl fresh "$GITHUB_SHA"
-          julia report.jl
+          julia judge.jl fresh ${{ matrix.run }} "$GITHUB_SHA"
+          mkdir -p out && cp --parents results/fresh/${{ matrix.run }}.toml out/
+          if [ ${{ matrix.run }} = herbie ]; then julia herbie_gap.jl "$GITHUB_SHA" && cp --parents results/herbie-gap.toml out/; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: referee
-          path: |
-            formulas.toml
-            results/
+          name: judge-${{ matrix.run }}
+          path: out/
+          if-no-files-found: ignore
+  report:
+    needs: judge
+    if: ${{ inputs.fresh }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: judge-*
+          merge-multiple: true
+          path: .
+      - run: |
+          julia report.jl
+          mkdir -p out && cp --parents results/summary.toml results/table.md results/chart.svg out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: out/

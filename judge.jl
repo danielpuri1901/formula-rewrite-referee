@@ -1,5 +1,5 @@
-# julia judge.jl feedback            judge every answers file on the feedback inputs -> results/feedback.toml
-# julia judge.jl fresh <commit sha>  final judgement on inputs seeded by that commit -> results/fresh.toml
+# julia judge.jl feedback <run>            judge the run's answers on the feedback inputs -> runs/<run>/feedback.toml
+# julia judge.jl fresh <run> <commit sha>  judge them on inputs seeded by that commit -> results/fresh/<run>.toml
 include(joinpath(@__DIR__, "src", "common.jl"))
 
 show_point(e, p) = join(["$v = $x" for (v, x) in zip(e["vars"], p)], ", ")
@@ -16,11 +16,10 @@ function message(e, v)
     join(lines, "\n")
 end
 
-files() = filter(endswith(".txt"), readdir(joinpath(ROOT, "answers")))
-
-function main(mode, sha="")
+function main(mode, run, sha="")
+    dir = joinpath(ROOT, "runs", run, "answers")
     seed = mode == "fresh" ? parse(UInt64, sha[1:15], base=16) : UInt64(FEEDBACK_SEED)
-    all_answers = Dict(splitext(f)[1] => answers(joinpath(ROOT, "answers", f)) for f in files())
+    all_answers = Dict(splitext(f)[1] => answers(joinpath(dir, f)) for f in filter(endswith(".txt"), readdir(dir)))
     out = Dict{String,Any}()
     for e in formulas()
         f, d = load(e)
@@ -34,11 +33,13 @@ function main(mode, sha="")
         end
         println(e["id"], " ", join(["$k=$(v["ok"])" for (k, v) in row], " "))
         row["common_inputs"] = length(common)
+        row["error_original"] = finite(sum(errorbits(run64(f.f, s.point), s.ref) for s in common) / length(common))
         out[e["id"]] = row
     end
     out["meta"] = Dict("seed" => string(seed), "mode" => mode, "julia" => string(VERSION), "commit" => sha)
-    mkpath(joinpath(ROOT, "results"))
-    open(io -> TOML.print(io, out; sorted=true), joinpath(ROOT, "results", "$mode.toml"), "w")
+    path = mode == "fresh" ? joinpath(ROOT, "results", "fresh", "$run.toml") : joinpath(ROOT, "runs", run, "feedback.toml")
+    mkpath(dirname(path))
+    open(io -> TOML.print(io, out; sorted=true), path, "w")
 end
 
 main(ARGS...)
