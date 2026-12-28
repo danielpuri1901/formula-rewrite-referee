@@ -1,0 +1,5 @@
+F08: ((abs(x) < 0.15) ? -0.5 * (1 - 0.45 * x^2 + (27 / 1400) * x^4 - (27 / 56000) * x^6 + 4.6614e-6 * x^8) : (x - sin(x)) / (x - tan(x)))
+F09: ((abs(x) < 0.15) ? x / 3 + x^3 / 45 + 2 * x^5 / 945 + x^7 / 4725 + 2 * x^9 / 93555 + 1382 * x^11 / 638512875 : (1 / x) - (1 / tan(x)))
+F10: exp(cp*(min(s,0)-min(t,0)+log1p(exp(-abs(t)))-log1p(exp(-abs(s))))+cn*(max(t,0)-max(s,0)+log1p(exp(-abs(t)))-log1p(exp(-abs(s)))))
+F15: fma(a, fma(a*b*b, fma(11*a, a, -fma(121*b, b, b^4)), 1/(2*b) - 2*a), b^6*fma(5.5*b, b, 333.75))
+F25: fma(a, fma(a*b*b, fma(11*a, a, -fma(121*b, b, b^4)), 1/(2*b) - 2*a), b^6*fma(5.5*b, b, 333.75))
