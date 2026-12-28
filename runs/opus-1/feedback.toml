@@ -43,6 +43,17 @@ error_original = 26.51
     same = false
     strict = false
 
+    [F03.blind3]
+    error_after = 0.147
+    error_before = 26.51
+    improved = true
+    inputs_checked = 5171
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.51, your answer 0.147.\nAt a = -6.998955876801593e-20, b2 = 3.2609975727894024e-153, c = 1.1659208419524662e187: the correct value is -1.290677993028823e103, in Float64 your answer gives -1.2906779930288226e103.\nAt a = -3.0336260189501724e300, b2 = -6.020459529100032e-291, c = 8.954599389885874e167: the correct value is -5.4330294645676525e-67, in Float64 your answer gives -5.433029464567654e-67.\nAt a = 1.1529881418740076e-70, b2 = -7.595839324247965e-121, c = -7.506728210274997e207: the correct value is 8.068873849063931e138, in Float64 your answer gives 8.068873849063928e138."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
+
     [F03.loop2]
     error_after = 0.138
     error_before = 26.51
@@ -79,6 +90,17 @@ error_original = 26.856
     rejected = "operation not allowed: <"
     same = false
     strict = false
+
+    [F04.blind3]
+    error_after = 0.153
+    error_before = 26.856
+    improved = true
+    inputs_checked = 5454
+    message = """Verdict: same mathematical value on all tested inputs; more accurate.\nMean error in bits: original 26.856, your answer 0.153.\nAt a = -6.998955876801593e-20, b = 3.2609975727894024e-153, c = 1.1659208419524662e187: the correct value is -1.290677993028823e103, in Float64 your answer gives -1.2906779930288226e103.\nAt a = -3.0336260189501724e300, b = -6.020459529100032e-291, c = 8.954599389885874e167: the correct value is -5.4330294645676525e-67, in Float64 your answer gives -5.433029464567654e-67.\nAt a = 1.1529881418740076e-70, b = -7.595839324247965e-121, c = -7.506728210274997e207: the correct value is 8.068873849063931e138, in Float64 your answer gives 8.068873849063928e138."""
+    ok = true
+    rejected = ""
+    same = true
+    strict = true
 
     [F04.loop2]
     error_after = 0.153
@@ -192,11 +214,33 @@ error_original = 7.295
     same = false
     strict = false
 
+    [F10.blind3]
+    error_after = 10.821
+    error_before = 7.295
+    improved = false
+    inputs_checked = 2912
+    message = """Verdict: NOT the same mathematical value as the original (or undefined where the original is defined); NOT more accurate (needs at least 1 bit less mean error).\nMean error in bits: original 7.295, your answer 10.821.\nAt cp = 1.6532790039382048e-40, cn = 6.687638711001566e-248, t = 1.605813275350916e-74, s = 5.7194101161888495e119: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 8.526315578260056e-45, cn = 6.65548292760488e-166, t = -1.5871256854064747e-176, s = 4.687554586581255e145: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 2.6440444405368803e-270, cn = 5.638694876545981e-118, t = 1.0444434400352777e-290, s = -5.675228390748501e38: the correct value is 0.0, in exact arithmetic your answer gives 1.0."""
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
     [F10.loop2]
     error_after = 10.821
     error_before = 7.295
     improved = false
     inputs_checked = 4352
+    message = """Verdict: NOT the same mathematical value as the original (or undefined where the original is defined); NOT more accurate (needs at least 1 bit less mean error).\nMean error in bits: original 7.295, your answer 10.821.\nAt cp = 1.6532790039382048e-40, cn = 6.687638711001566e-248, t = 1.605813275350916e-74, s = 5.7194101161888495e119: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 8.526315578260056e-45, cn = 6.65548292760488e-166, t = -1.5871256854064747e-176, s = 4.687554586581255e145: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 2.6440444405368803e-270, cn = 5.638694876545981e-118, t = 1.0444434400352777e-290, s = -5.675228390748501e38: the correct value is 0.0, in exact arithmetic your answer gives 1.0."""
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.loop3]
+    error_after = 10.821
+    error_before = 7.295
+    improved = false
+    inputs_checked = 2544
     message = """Verdict: NOT the same mathematical value as the original (or undefined where the original is defined); NOT more accurate (needs at least 1 bit less mean error).\nMean error in bits: original 7.295, your answer 10.821.\nAt cp = 1.6532790039382048e-40, cn = 6.687638711001566e-248, t = 1.605813275350916e-74, s = 5.7194101161888495e119: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 8.526315578260056e-45, cn = 6.65548292760488e-166, t = -1.5871256854064747e-176, s = 4.687554586581255e145: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 2.6440444405368803e-270, cn = 5.638694876545981e-118, t = 1.0444434400352777e-290, s = -5.675228390748501e38: the correct value is 0.0, in exact arithmetic your answer gives 1.0."""
     ok = false
     rejected = ""
@@ -226,6 +270,17 @@ error_original = 39.31
     message = "The referee rejected your answer: operation not allowed: >."
     ok = false
     rejected = "operation not allowed: >"
+    same = false
+    strict = false
+
+    [F11.blind3]
+    error_after = -1.0
+    error_before = -1.0
+    improved = false
+    inputs_checked = 0
+    message = "The referee rejected your answer: operation not allowed: <."
+    ok = false
+    rejected = "operation not allowed: <"
     same = false
     strict = false
 

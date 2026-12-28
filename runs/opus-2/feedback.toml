@@ -192,7 +192,29 @@ error_original = 7.295
     same = false
     strict = false
 
+    [F10.blind3]
+    error_after = 10.821
+    error_before = 7.295
+    improved = false
+    inputs_checked = 1746
+    message = """Verdict: NOT the same mathematical value as the original (or undefined where the original is defined); NOT more accurate (needs at least 1 bit less mean error).\nMean error in bits: original 7.295, your answer 10.821.\nAt cp = 1.6532790039382048e-40, cn = 6.687638711001566e-248, t = 1.605813275350916e-74, s = 5.7194101161888495e119: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 8.526315578260056e-45, cn = 6.65548292760488e-166, t = -1.5871256854064747e-176, s = 4.687554586581255e145: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 2.6440444405368803e-270, cn = 5.638694876545981e-118, t = 1.0444434400352777e-290, s = -5.675228390748501e38: the correct value is 0.0, in exact arithmetic your answer gives 1.0."""
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
     [F10.loop2]
+    error_after = 10.871
+    error_before = 7.295
+    improved = false
+    inputs_checked = 2088
+    message = """Verdict: NOT the same mathematical value as the original (or undefined where the original is defined); NOT more accurate (needs at least 1 bit less mean error).\nMean error in bits: original 7.295, your answer 10.871.\nAt cp = 1.6532790039382048e-40, cn = 6.687638711001566e-248, t = 1.605813275350916e-74, s = 5.7194101161888495e119: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 8.526315578260056e-45, cn = 6.65548292760488e-166, t = -1.5871256854064747e-176, s = 4.687554586581255e145: the correct value is 0.0, in exact arithmetic your answer gives 1.0.\nAt cp = 2.6440444405368803e-270, cn = 5.638694876545981e-118, t = 1.0444434400352777e-290, s = -5.675228390748501e38: the correct value is 0.0, in exact arithmetic your answer gives 1.0."""
+    ok = false
+    rejected = ""
+    same = false
+    strict = false
+
+    [F10.loop3]
     error_after = 10.871
     error_before = 7.295
     improved = false
