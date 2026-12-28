@@ -1,5 +1,11 @@
 name: herbie
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      smoke:
+        description: "Only test the install on two known formulas"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -25,13 +31,23 @@ jobs:
           cd "$HOME/herbie-src"
           make egg-herbie
           raco pkg install --no-docs --auto --name herbie src/
+      - name: Smoke test on two known formulas
+        if: ${{ inputs.smoke }}
+        run: |
+          julia herbie.jl smoke-write
+          racket --version
+          racket -l herbie improve --seed 1 results/smoke-in.fpcore results/smoke-out.fpcore
+          cat results/smoke-out.fpcore
+          julia herbie.jl smoke-check
       - name: Run Herbie with a fixed seed
+        if: ${{ !inputs.smoke }}
         run: |
           julia herbie.jl write
           racket --version
           racket -l herbie improve --seed 1 results/herbie-in.fpcore results/herbie-out.fpcore
           julia herbie.jl read
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.smoke }}
         with:
           name: herbie
           path: |

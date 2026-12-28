@@ -20,8 +20,24 @@ jobs:
       - uses: actions/checkout@v4
       - run: julia --version
       - run: julia selfcheck.jl
+      - name: The self-checks must fail on a weakened referee
+        run: |
+          for change in 's/start=2400, cap=38400, zero_bits=19200/start=128, cap=38400, zero_bits=0/' 's/^    extra = .*/    extra = Sample[]/'; do
+            rm -rf /tmp/weak && cp -r . /tmp/weak && sed -i "$change" /tmp/weak/src/referee.jl
+            ! cmp -s src/referee.jl /tmp/weak/src/referee.jl
+            if julia /tmp/weak/selfcheck.jl > /tmp/weak.log 2>&1; then echo "not caught: $change"; exit 1; fi
+            grep -E 'Test Failed|Test Summary|^referee' /tmp/weak.log | head
+          done
       - name: Select formulas
         run: test -f formulas.toml || julia select.jl
+      - name: Pipeline smoke test with planted answers, in a copy
+        run: |
+          cp -r . /tmp/smoke && cd /tmp/smoke && rm -rf answers && mkdir answers
+          printf 'F01: log1p(1 / N)\nF02: expm1(x)\nF30: nonsense(x)\n' > answers/try1.txt
+          julia judge.jl feedback
+          julia judge.jl fresh "$GITHUB_SHA"
+          julia report.jl | head -12
+          cat results/feedback.toml | head -60
       - name: Judge on feedback inputs
         if: ${{ !inputs.fresh && hashFiles('answers/*.txt') != '' }}
         run: julia judge.jl feedback

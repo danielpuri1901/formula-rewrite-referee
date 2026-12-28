@@ -80,15 +80,16 @@ end
 run64(f, p) = Base.invokelatest(f, Float64, p...)
 
 # High-precision value. Start above the exponent range of Float64 and double until two results agree.
-# Returns nothing when the result does not settle.
+# Returns nothing when the result does not settle. An exact zero is the usual false agreement, as in
+# (1 + x^10) - 1, so zero is accepted only at 19,200 bits or more.
 agree(a, b) = (isnan(a) && isnan(b)) || a == b || (isfinite(b) && abs(a - b) <= ldexp(abs(b), -100))
-function exact(f, p; start=2400, cap=38400)
+function exact(f, p; start=2400, cap=38400, zero_bits=19200)
     previous, bits = nothing, start
     while bits <= cap
         v = setprecision(BigFloat, bits) do
             Base.invokelatest(f, BigFloat, map(BigFloat, p)...)
         end
-        previous !== nothing && agree(previous, v) && return v
+        previous !== nothing && agree(previous, v) && (!iszero(v) || bits >= zero_bits) && return v
         previous, bits = v, 2bits
     end
     nothing

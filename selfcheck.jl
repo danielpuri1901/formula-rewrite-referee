@@ -46,10 +46,15 @@ const GOOD = "1 / (sqrt(x + 1) + sqrt(x))"
     end
     @testset "trap: (1 + x) - 1 at tiny x" begin
         f = parse_formula("(1 + x) - 1", [:x])
-        @test exact(f.f, (1e-300,); start=128) == 0         # the trap: 128 and 256 bits agree on 0
+        @test exact(f.f, (1e-300,); start=128, zero_bits=0) == 0 # the trap: 128 and 256 bits agree on 0
         @test Float64(exact(f.f, (1e-300,))) == 1e-300      # the referee starts high enough
         v = check("(1 + x) - 1", "(0 < x < 1)", "x")
         @test v.ok && v.strict
+    end
+    @testset "trap at a higher power: two high precisions agree on 0" begin
+        f = parse_formula("(1 + x^10) - 1", [:x])
+        @test exact(f.f, (1e-300,); zero_bits=0) == 0
+        @test exact(f.f, (1e-300,)) > 0
     end
     @testset "literals mean the written Float64 in both arithmetics" begin
         f = parse_formula("x - 0.1", [:x])

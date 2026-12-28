@@ -1,0 +1,20 @@
+julia = "1.13.4"
+limit_was_lowered = false
+usable = 106
+qualifying = 34
+chosen = 30
+order_seed = 20261228
+selection_input_seed = 1
+limit_bits = 5.0
+
+[skipped]
+"fewer than 1000 valid inputs" = 1
+"!= with more than 2 arguments" = 1
+"atom i" = 3
+"atom n" = 1
+"atom t" = 1
+"annotated or tensor argument" = 1
+precision = 32
+"atom xa" = 1
+"atom TRUE" = 3
+operator = 3
