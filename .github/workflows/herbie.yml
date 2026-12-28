@@ -11,7 +11,7 @@ permissions:
 jobs:
   herbie:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: Bogdanp/setup-racket@v1.16
@@ -51,5 +51,5 @@ jobs:
         with:
           name: herbie
           path: |
-            results/
+            results/herbie-*
             answers/herbie.txt

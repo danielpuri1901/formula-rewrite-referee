@@ -36,14 +36,31 @@ function main(mode)
     elseif mode == "write"
         write(joinpath(ROOT, "results", "herbie-in.fpcore"), join(map(renamed, formulas()), "\n") * "\n")
     else
+        text = read(joinpath(ROOT, "results", "herbie-out.fpcore"), String)
+        status = Dict{String,String}(e["id"] => "no output" for e in formulas())
         open(joinpath(ROOT, "answers", "herbie.txt"), "w") do io
-            for core in sexps(read(joinpath(ROOT, "results", "herbie-out.fpcore"), String))
+            for core in sexps(text)
                 k = findfirst(==(":name"), core)
-                id = strip(core[k+1], '"')
-                body = try read_core(core).body catch e; e isa Unsupported || rethrow(); "unsupported($(e.why))" end
-                println(io, "$id: $body")
+                id = String(strip(core[k+1], '"'))
+                try
+                    println(io, "$id: ", read_core(core).body)
+                    status[id] = "output"
+                catch e
+                    e isa Unsupported || rethrow()
+                    status[id] = "unknown to our reader: $(e.why)"
+                end
             end
         end
+        # Herbie writes a comment line for a formula that crashed, failed or timed out.
+        for line in eachline(IOBuffer(text))
+            m = match(r"^;;.*?(Error|Crash|times out).*?(F\d+)", line)
+            m === nothing || (status[m[2]] = m[1] == "times out" ? "timed out" : "Herbie " * lowercase(m[1]))
+        end
+        open(io -> TOML.print(io, status; sorted=true), joinpath(ROOT, "results", "herbie-status.toml"), "w")
+        for (id, s) in sort(collect(status))
+            s == "output" || println(id, ": ", s)
+        end
+        println(count(==("output"), values(status)), " of ", length(status), " formulas have Herbie output")
     end
 end
 

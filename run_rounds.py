@@ -1,15 +1,17 @@
 """Model calls and the round trip to GitHub Actions. Standard library only; the referee is Julia.
 
-python3 run_rounds.py try1 | loop2 | blind2 | loop3 | blind3   ask the model, write answers/<round>.txt
+python3 run_rounds.py try1 | loop2 | blind2 | loop3 | blind3 [calls]   ask the model, write answers/<round>.txt
+A round that stopped continues where it was: the answers come from calls.jsonl.
 python3 run_rounds.py fetch                                    wait for Actions, take results/ from the run
 """
 import json, pathlib, re, shutil, subprocess, sys, tempfile, time, tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent
 LOG = ROOT / "calls.jsonl"
-LIMIT, BATCH = 60, 3
+LIMIT, REPEATS, BATCH = 60, 10, 3  # a repeat asks again for a formula that this round already asked for
 SYSTEM = "You rewrite floating-point formulas. Reply only with the requested lines."
 TASK = """Rewrite each formula in Julia so that it is more accurate in Float64 arithmetic.
+Inputs are any Float64 values that satisfy the precondition, from the smallest to the largest magnitude.
 It must keep the same mathematical value on every input that satisfies its precondition, and the domain must not shrink.
 Allowed: numbers, the formula's own variables, pi, + - * / ^, sqrt cbrt exp expm1 exp2 log log1p log2 log10
 sin cos tan asin acos atan sinh cosh tanh asinh acosh atanh hypot fma abs min max copysign,
@@ -19,14 +21,23 @@ F00: <expression>
 """
 
 
+def events():
+    return [json.loads(line) for line in LOG.read_text().splitlines()] if LOG.exists() else []
+
+
+def starts():
+    return [e for e in events() if e["event"] == "start"]
+
+
 def call(prompt, record):
-    lines = LOG.read_text().splitlines() if LOG.exists() else []
-    started = sum('"event": "start"' in line for line in lines)
+    started = len(starts())
     if started >= LIMIT:
         sys.exit(f"refused: {LIMIT} calls used")
+
     def log(event, **data):
         with LOG.open("a") as f:
             f.write(json.dumps({"event": event, "call": started + 1, **record, **data}) + "\n")
+
     log("start", system=SYSTEM, prompt=prompt)
     with tempfile.TemporaryDirectory() as empty:
         out = subprocess.run(
@@ -36,9 +47,10 @@ def call(prompt, record):
     try:
         reply = json.loads(out.stdout)
         answer = reply["result"]
-    except (ValueError, KeyError):
+        assert not reply.get("is_error")
+    except (ValueError, KeyError, AssertionError):
         log("failed", returncode=out.returncode)
-        return ""
+        sys.exit("the call failed; run the same command again to continue")
     # A model answer can repeat the working folder; cut any local path before it is saved.
     answer = re.sub(r"\S*/(Users|private|var/folders)/\S*", "[local path removed]", answer)
     log("answer", answer=answer, usage=reply.get("usage"), modelUsage=reply.get("modelUsage"))
@@ -57,42 +69,57 @@ def read_answers(name):
     return dict(line.split(": ", 1) for line in path.read_text().splitlines()) if path.exists() else {}
 
 
-def round_(name):
-    if (ROOT / "answers" / f"{name}.txt").exists():
-        sys.exit(f"{name} already has answers")
+def collect(name):
+    """Answer lines of one round, from the log. Writes answers/<name>.txt."""
+    answers = {}
+    for e in events():
+        if e["round"] == name and e["event"] == "answer":
+            for i in e["ids"]:
+                found = re.search(rf"^\W*{i}\W*:\s*(.+?)`?\s*$", e["answer"], re.M)
+                if found:
+                    answers[i] = found[1].strip().strip("`")
+    (ROOT / "answers").mkdir(exist_ok=True)
+    (ROOT / "answers" / f"{name}.txt").write_text("".join(f"{i}: {a}\n" for i, a in sorted(answers.items())))
+    return answers
+
+
+def round_(name, max_calls=LIMIT):
     formulas = tomllib.loads((ROOT / "formulas.toml").read_text())["formula"]
     arm, number = name[:-1], int(name[-1])
     earlier = ["try1"] + [f"{arm}{n}" for n in range(2, number)] if number > 1 else []
-    feedback = tomllib.loads((ROOT / "results" / "feedback.toml").read_text()) if earlier else {}
+    path = ROOT / "results" / "feedback.toml"
+    feedback = tomllib.loads(path.read_text()) if path.exists() else {}
+    if any(name in row for row in feedback.values()):
+        sys.exit(f"{name} is already judged")
+    if earlier:
+        asked = {i for e in starts() if e["round"] == "try1" for i in e["ids"]}
+        assert len(asked) == len(formulas), "try1 is not finished"
     for tag in earlier:  # every earlier round must be judged before the next one
         for i in read_answers(tag):
             assert tag in feedback[i], f"no verdict for {tag} {i}: run fetch first"
     todo = [f for f in formulas if not any(feedback[f["id"]].get(t, {}).get("ok") for t in earlier)]
-    answers = {}
-
-    def ask(batch):
-        prompt = TASK
-        for f in batch:
-            history = []
-            if arm == "loop":
-                history = [(read_answers(t).get(f["id"], "(no answer)"),
-                            feedback[f["id"]].get(t, {}).get("message", "No answer line was found.")) for t in earlier]
-            prompt += block(f, history)
-        reply = call(prompt, {"round": name, "ids": [f["id"] for f in batch]})
-        for f in batch:
-            found = re.search(rf"^\W*{f['id']}\W*:\s*(.+?)`?\s*$", reply, re.M)
-            if found:
-                answers[f["id"]] = found[1].strip().strip("`")
-
+    made = 0
     for start in range(0, len(todo), BATCH):
-        batch = todo[start:start + BATCH]
-        ask(batch)
-        missing = [f for f in batch if f["id"] not in answers]
-        if missing:
-            ask(missing)  # one repeat for missing lines, in every arm alike
-    (ROOT / "answers").mkdir(exist_ok=True)
-    (ROOT / "answers" / f"{name}.txt").write_text("".join(f"{i}: {a}\n" for i, a in sorted(answers.items())))
-    print(f"{name}: {len(answers)} answers for {len(todo)} formulas")
+        for _ in range(2):  # one repeat for missing lines, in every arm alike
+            answers = collect(name)
+            asks = [i for e in starts() if e["round"] == name for i in e["ids"]]
+            batch = [f for f in todo[start:start + BATCH] if f["id"] not in answers and asks.count(f["id"]) < 2]
+            if not batch or made >= max_calls:
+                break
+            repeat = any(f["id"] in asks for f in batch)
+            if repeat and sum(e.get("repeat", False) for e in starts()) >= REPEATS:
+                break
+            prompt = TASK
+            for f in batch:
+                history = []
+                if arm == "loop":
+                    history = [(read_answers(t).get(f["id"], "(no answer)"),
+                                feedback[f["id"]].get(t, {}).get("message", "No answer line was found.")) for t in earlier]
+                prompt += block(f, history)
+            call(prompt, {"round": name, "ids": [f["id"] for f in batch], "repeat": repeat})
+            made += 1
+    repeats = sum(e.get("repeat", False) for e in starts())
+    print(f"{name}: {len(collect(name))} answers for {len(todo)} formulas; calls {len(starts())}, repeats {repeats}")
 
 
 def sh(*args):
@@ -113,7 +140,11 @@ def fetch():
     with tempfile.TemporaryDirectory() as tmp:
         sh("gh", "run", "download", run, "-n", "referee", "-D", tmp)
         shutil.copytree(pathlib.Path(tmp) / "results", ROOT / "results", dirs_exist_ok=True)
+    table, readme = ROOT / "results" / "table.md", ROOT / "README.md"
+    if table.exists():  # the README table comes from report.jl
+        readme.write_text(re.sub(r"(<!-- results -->\n).*?(<!-- /results -->)",
+                                 lambda m: m[1] + table.read_text() + m[2], readme.read_text(), flags=re.S))
 
 
 if __name__ == "__main__":
-    fetch() if sys.argv[1] == "fetch" else round_(sys.argv[1])
+    fetch() if sys.argv[1] == "fetch" else round_(sys.argv[1], *map(int, sys.argv[2:3]))

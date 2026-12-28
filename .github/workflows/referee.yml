@@ -35,15 +35,18 @@ jobs:
           cp -r . /tmp/smoke && cd /tmp/smoke && rm -rf answers && mkdir answers
           printf 'F01: log1p(1 / N)\nF02: expm1(x)\nF30: nonsense(x)\n' > answers/try1.txt
           julia judge.jl feedback
-          julia judge.jl fresh "$GITHUB_SHA"
+          julia judge.jl fresh 0000000000000001  # a fixed dummy seed: the real one is used once
           julia report.jl
+          cat results/summary.toml
           cat results/feedback.toml | head -60
       - name: Judge on feedback inputs
         if: ${{ !inputs.fresh && hashFiles('answers/*.txt') != '' }}
         run: julia judge.jl feedback
       - name: Judge on fresh inputs
         if: ${{ inputs.fresh }}
-        run: julia judge.jl fresh "$GITHUB_SHA"
+        run: |
+          julia judge.jl fresh "$GITHUB_SHA"
+          julia report.jl
       - uses: actions/upload-artifact@v4
         with:
           name: referee
