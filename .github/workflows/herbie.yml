@@ -22,11 +22,17 @@ jobs:
         with:
           path: |
             ~/herbie-src
+            ~/rival3-src
             ~/.local/share/racket
-          key: herbie-v2.3-racket8.18-${{ runner.os }}
+          key: herbie-v2.3-racket8.18-rival3-8b704fe-${{ runner.os }}
       - name: Install Herbie v2.3
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
+          # Herbie does not pin Rival 3, and the newest one rejects what Herbie 2.3 sends.
+          # Take Rival 3 as it was when Herbie 2.3 was released (2026-07-31).
+          git clone https://github.com/herbie-fp/rival3 "$HOME/rival3-src"
+          git -C "$HOME/rival3-src" checkout -q 8b704fe5d223724f86739ff21b875c9480624068
+          make -C "$HOME/rival3-src" install
           git clone --depth 1 --branch v2.3 https://github.com/herbie-fp/herbie "$HOME/herbie-src"
           cd "$HOME/herbie-src"
           make egg-herbie
