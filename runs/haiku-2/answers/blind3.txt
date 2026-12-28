@@ -1,0 +1,3 @@
+F08: abs(x) < 0.05 ? (-0.5 + 9/40*x^2 - 27/2800*x^4 + 23/48000*x^6) : ((x - sin(x))/(x - tan(x)))
+F10: exp(cp*((min(s,0)-log1p(exp(-abs(s))))-(min(t,0)-log1p(exp(-abs(t)))))+cn*((min(-s,0)-log1p(exp(-abs(s))))-(min(-t,0)-log1p(exp(-abs(t))))))
+F25: (((((5.5*(b*b)+(333.75-(a*a)))*(b*b))-(121*(a*a)))*(b*b)+(11*(a*a)*(a*a)))*(b*b))-(2*(a*a))+(a/(2*b))
