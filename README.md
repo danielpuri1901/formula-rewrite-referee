@@ -1,5 +1,30 @@
 # formula-rewrite-referee
 
+**Can an AI repair math formulas that a computer calculates wrong?**
+
+Computers round every number.
+In some formulas, these small errors grow until the answer is useless.
+Often you can fix that by writing the same formula in another way.
+This project asks Claude to do that for 30 formulas, and it checks each answer with very exact numbers.
+
+**Result:** formulas fixed, of 30, over three runs per model.
+
+| Who | First try | After up to two more tries with a hint |
+|---|---|---|
+| Claude Opus 5.6 | 26 to 28 | 29 |
+| Claude Haiku 5.5 | 24 to 26 | 28 to 29 |
+| Herbie, the classic tool | 16 | |
+
+For Opus, more tries without a hint worked almost as well.
+
+**Why Julia:** Julia is made for math and science.
+The same formula can run with normal numbers and with very exact ones, and that is how the check works.
+
+**Limit:** 24 of the 30 formulas come from one textbook, so the models have probably seen the usual fixes.
+
+<details>
+<summary>How to run it, all numbers, and how it was tested</summary>
+
 Question: does feedback from a referee help a small model to rewrite formulas that lose accuracy in floating point, without changing what they mean?
 
 ## Result
@@ -350,3 +375,5 @@ Our formulas and our "improved" rule are different, so do not compare the number
 - [JuliaBench](https://github.com/JuliaBench/JuliaBench) tests models on Julia software tasks. It is not about floating-point accuracy.
 
 MIT license for our code.
+
+</details>
