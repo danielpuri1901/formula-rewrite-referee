@@ -1,26 +1,18 @@
 # formula-rewrite-referee
 
-**Can an AI repair math formulas that a computer calculates wrong?**
+**LLM eval for numerically stable formulas (Julia)**
 
-Computers round every number.
-In some formulas, these small errors grow until the answer is useless.
-Often you can fix that by writing the same formula in another way.
-This project asks Claude to do that for 30 formulas, and it checks each answer with very exact numbers.
+Computers round numbers, and in some formulas the rounding errors grow until the result is wrong.
+That is called numerical instability, and you can often fix it by writing the same formula in another way.
+This eval tests if an LLM can do that without changing what the formula means.
+Julia is made for scientific computing.
+The same formula can run in normal floating-point numbers and in high precision, so the eval can compare the two.
 
-**Result:** formulas fixed, of 30, over three runs per model.
-
-| Who | First try | After up to two more tries with a hint |
-|---|---|---|
-| Claude Opus 5.6 | 26 to 28 | 29 |
-| Claude Haiku 5.5 | 24 to 26 | 28 to 29 |
-| Herbie, the classic tool | 16 | |
-
-For Opus, more tries without a hint worked almost as well.
-
-**Why Julia:** Julia is made for math and science.
-The same formula can run with normal numbers and with very exact ones, and that is how the check works.
-
-**Limit:** 24 of the 30 formulas come from one textbook, so the models have probably seen the usual fixes.
+I gave 30 formulas to Claude Opus 5.6 and Claude Haiku 5.5, with three runs each.
+Opus fixed 26 to 28 on the first try, and 29 after up to two retries with feedback.
+Haiku fixed 24 to 26, and then 28 to 29.
+Herbie, a well-known tool for this job, fixed 16.
+24 of the formulas come from one textbook, so the models have probably seen the usual fixes.
 
 <details>
 <summary>How to run it, all numbers, and how it was tested</summary>
